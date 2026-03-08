@@ -18,8 +18,8 @@ export default function Header() {
   return (
     <header id="main-header" className="fixed top-4 left-0 right-0 z-50 flex justify-center px-4">
       <nav className={`w-full max-w-5xl rounded-2xl border transition-all duration-500 ${scrolled
-          ? 'glass-premium shadow-xl shadow-black/5 dark:shadow-black/20 border-white/30 dark:border-white/[0.06]'
-          : 'bg-white/40 dark:bg-slate-950/40 backdrop-blur-xl border-slate-200/40 dark:border-slate-800/30 shadow-lg shadow-black/[0.02]'
+        ? 'glass-premium shadow-xl shadow-black/5 dark:shadow-black/20 border-white/30 dark:border-white/[0.06]'
+        : 'bg-white/40 dark:bg-slate-950/40 backdrop-blur-xl border-slate-200/40 dark:border-slate-800/30 shadow-lg shadow-black/[0.02]'
         }`}>
         <div className="container mx-auto px-5 max-w-7xl">
           <div className="flex justify-between items-center h-14 md:h-[60px]">
@@ -53,10 +53,11 @@ export default function Header() {
                   Fraktur Font
                   <span className="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all duration-300 group-hover/link:w-full" />
                 </Link>
-                <Link href="/ueber-uns" className="hover:text-emerald-500 transition-colors duration-300 relative group/link py-1">
-                  Über uns
+                <Link href="/blog" className="hover:text-emerald-500 transition-colors duration-300 relative group/link py-1">
+                  Blog
                   <span className="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all duration-300 group-hover/link:w-full" />
                 </Link>
+
               </div>
 
               <div className="hidden sm:flex items-center gap-2 px-4 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-full text-[10px] font-bold uppercase tracking-widest shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40 hover:scale-105 transition-all duration-300 cursor-default">
@@ -136,19 +137,20 @@ export default function Header() {
                   <span>Fraktur Font</span>
                 </Link>
 
-
-                <div className="h-px bg-slate-100 dark:bg-slate-800 my-2 mx-4" />
-
                 <Link
-                  href="/impressum"
+                  href="/blog"
                   className="group flex items-center gap-3 px-4 py-3 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50/80 dark:hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-xl transition-all [-webkit-tap-highlight-color:transparent]"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   <svg className="w-4 h-4 text-slate-400 group-hover:text-emerald-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
                   </svg>
-                  <span>Über uns</span>
+                  <span>Blog</span>
                 </Link>
+
+                <div className="h-px bg-slate-100 dark:bg-slate-800 my-2 mx-4" />
+
+
 
                 <Link
                   href="/datenschutz"
