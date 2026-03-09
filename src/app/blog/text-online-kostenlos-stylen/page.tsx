@@ -15,7 +15,7 @@ export const metadata: Metadata = {
         'text dekorieren'
     ],
     alternates: {
-        canonical: '/blog/style-text-online-free',
+        canonical: '/blog/text-online-kostenlos-stylen',
     },
 };
 

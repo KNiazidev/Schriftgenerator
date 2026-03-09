@@ -61,9 +61,27 @@
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://schriftenpro.de/haftungsausschluss</loc>
-    <lastmod>2026-03-03</lastmod>
+    <loc>https://schriftenpro.de/blog</loc>
+    <lastmod>2026-03-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://schriftenpro.de/blog/schriftart-online-kostenlos-aendern</loc>
+    <lastmod>2026-03-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://schriftenpro.de/blog/text-online-kostenlos-stylen</loc>
+    <lastmod>2026-03-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://schriftenpro.de/blog/text-in-schriftart-umwandeln</loc>
+    <lastmod>2026-03-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

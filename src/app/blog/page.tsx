@@ -12,14 +12,14 @@ const blogPosts = [
     {
         title: '5 Wege, Text online kostenlos zu stylen – Welcher ist der beste?',
         excerpt: 'Willst du deinen Text online kostenlos stylen? Hier sind 5 echte Methoden – mit Vor- und Nachteilen und einem klaren Gewinner.',
-        href: '/blog/style-text-online-free',
+        href: '/blog/text-online-kostenlos-stylen',
         date: '8. März 2026',
         image: '/blog-assets/style-text-online-feature.png'
     },
     {
         title: 'Schriftart online kostenlos ändern – Ohne App & Download',
         excerpt: 'Möchtest du deine Schriftart online kostenlos ändern? Keine App. Kein Download. Öffne einfach deinen Browser, gib deinen Text ein, wähle einen Stil und kopiere ihn.',
-        href: '/blog/change-font-online-free',
+        href: '/blog/schriftart-online-kostenlos-aendern',
         date: '8. März 2026',
         image: '/blog-assets/change-font-online-feature.png'
     },

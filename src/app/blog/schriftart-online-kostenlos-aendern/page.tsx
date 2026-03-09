@@ -15,7 +15,7 @@ export const metadata: Metadata = {
         'text schriftgenerator'
     ],
     alternates: {
-        canonical: '/blog/change-font-online-free',
+        canonical: '/blog/schriftart-online-kostenlos-aendern',
     },
 };
 
