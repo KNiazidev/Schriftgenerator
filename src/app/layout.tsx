@@ -19,6 +19,9 @@ export const metadata = {
   icons: {
     icon: '/icon.svg',
   },
+  other: {
+    'google-adsense-account': 'ca-pub-4223732842838090',
+  },
 }
 
 export default function RootLayout({
