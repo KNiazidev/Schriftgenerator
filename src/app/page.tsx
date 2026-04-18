@@ -10,6 +10,7 @@ import { fontSections } from '@/lib/fontSections';
 import LazySection from '@/components/LazySection';
 import FontSizeSlider from '@/components/FontSizeSlider';
 import ContentSection from '@/components/ContentSection';
+import StatsStrip from '@/components/StatsStrip';
 
 const EXAMPLE_TEXT = 'Hallo Welt';
 
@@ -87,6 +88,7 @@ export default function Home() {
             </div>
 
             <FontSizeSlider value={fontSize} onChange={setFontSize} />
+            <StatsStrip />
           </div>
         </section>
 
@@ -153,6 +155,7 @@ export default function Home() {
                             {subCat.items.map((font) => (
                               <FontCard
                                 key={font.id}
+                                fontId={font.id}
                                 name={font.name}
                                 text={displayText}
                                 generatedText={font.generator(displayText)}
@@ -170,6 +173,7 @@ export default function Home() {
                       {section.items.map((font) => (
                         <FontCard
                           key={font.id}
+                          fontId={font.id}
                           name={font.name}
                           text={displayText}
                           generatedText={font.generator(displayText)}

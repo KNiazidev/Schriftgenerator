@@ -1,8 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import type { KeyboardEvent, MouseEvent } from 'react';
+import useFavorites from '@/hooks/useFavorites';
 
 interface FontCardProps {
+  fontId: string;
   name: string;
   text: string;
   generatedText: string;
@@ -10,8 +13,10 @@ interface FontCardProps {
   onCopy: () => void;
 }
 
-export default function FontCard({ name, generatedText, size, onCopy }: FontCardProps) {
+export default function FontCard({ fontId, name, generatedText, size, onCopy }: FontCardProps) {
   const [copied, setCopied] = useState(false);
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const favorite = isFavorite(fontId);
 
   const handleCopy = async () => {
     try {
@@ -27,15 +32,44 @@ export default function FontCard({ name, generatedText, size, onCopy }: FontCard
     }
   };
 
+  const handleCardKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      void handleCopy();
+    }
+  };
+
+  const handleFavoriteClick = (event: MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    toggleFavorite(fontId);
+  };
+
   return (
-    <button
-      type="button"
+    <div
+      role="button"
+      tabIndex={0}
       onClick={handleCopy}
+      onKeyDown={handleCardKeyDown}
       className={`shimmer-on-hover group relative w-full text-left rounded-2xl border transition-all duration-500 cursor-pointer overflow-hidden focus:outline-none focus:ring-2 focus:ring-emerald-500/30 active:scale-[0.97] ${copied
         ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-400 shadow-lg shadow-emerald-500/20 ring-1 ring-emerald-400/30'
         : 'bg-white dark:bg-slate-900/80 border-slate-200/70 dark:border-slate-800/60 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-emerald-500/10'
         }`}
+      aria-label={`${name} kopieren`}
     >
+      <button
+        type="button"
+        onClick={handleFavoriteClick}
+        className={`absolute right-3 top-3 z-20 h-8 w-8 rounded-full border text-base font-bold transition-all duration-300 ${
+          favorite
+            ? 'border-pink-300 bg-pink-50 text-pink-500 dark:border-pink-700 dark:bg-pink-950/40 dark:text-pink-400'
+            : 'border-slate-200 bg-white/80 text-slate-400 hover:border-pink-300 hover:text-pink-500 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-500'
+        }`}
+        aria-label={favorite ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufuegen'}
+        aria-pressed={favorite}
+      >
+        {favorite ? '♥' : '♡'}
+      </button>
+
       {/* Content */}
       <div className="relative z-10 p-5 md:p-6 flex flex-col min-h-[140px] md:min-h-[160px] justify-between">
 
@@ -93,6 +127,6 @@ export default function FontCard({ name, generatedText, size, onCopy }: FontCard
 
       {/* Bottom accent bar */}
       <div className={`absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-emerald-500 to-teal-500 transition-transform duration-500 ${copied ? 'translate-y-0' : 'translate-y-full'}`} />
-    </button>
+    </div>
   );
 }

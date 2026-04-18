@@ -422,6 +422,7 @@ export default function InstagramSchriftClient() {
                                 {section.fonts.map((font) => (
                                     <FontCard
                                         key={font.id}
+                                        fontId={font.id}
                                         name={font.name}
                                         text={displayText}
                                         generatedText={font.generator(displayText)}

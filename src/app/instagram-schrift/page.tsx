@@ -4,8 +4,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
-    title: 'Instagram Schriftgenerator | Coole Schriftarten für Bio & Name kopieren',
-    description: 'Erstelle stylische Instagram-Schriftarten für Bio, Name und Bildunterschriften. Einfach kopieren und einfügen. Kostenlos & ohne Anmeldung.',
+    title: 'Instagram Schrift Generator – Coole Schriften kopieren | SchriftenPro',
+    description: 'Erstelle einzigartige Instagram Schriften fuer Bio, Captions & Stories. 200+ Stile - kursiv, fett, aesthetisch. Kostenlos & sofort.',
     keywords: [
         'Instagram Schrift',
         'Instagram Bio Schrift',
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
         'Instagram Story Schrift'
     ],
     openGraph: {
-        title: 'Instagram Schriftgenerator | Coole Schriftarten für Bio & Name',
-        description: 'Erstelle stylische Instagram-Schriftarten für Bio, Name und Bildunterschriften. Kostenlos & einfach zu nutzen.',
+        title: 'Instagram Schrift Generator – Coole Schriften kopieren | SchriftenPro',
+        description: 'Erstelle einzigartige Instagram Schriften fuer Bio, Captions & Stories. 200+ Stile - kursiv, fett, aesthetisch. Kostenlos & sofort.',
         type: 'website',
         locale: 'de_DE',
     },

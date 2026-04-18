@@ -38,6 +38,17 @@ export const fontSections: FontSection[] = [
                 ]
             },
             {
+                id: 'kursive',
+                title: 'Kursive Schrift',
+                href: '/kursiv-schrift-generator',
+                items: [
+                    { id: 'serif-italic', name: 'Serif Italic', generator: getGen('serif-italic') },
+                    { id: 'italic-sans', name: 'Sans Italic', generator: getGen('italic-sans') },
+                    { id: 'bold-italic-serif', name: 'Bold Italic Serif', generator: getGen('bold-italic-serif') },
+                    { id: 'bold-italic-sans', name: 'Bold Italic Sans', generator: getGen('bold-italic-sans') },
+                ]
+            },
+            {
                 id: 'tiktok',
                 title: 'TikTok font',
                 href: '/tiktok-schriftarten',
