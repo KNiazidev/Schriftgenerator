@@ -37,6 +37,10 @@ export default function Header() {
             {/* Links & Badge */}
             <div className="flex items-center gap-3 md:gap-6">
               <div className="hidden md:flex items-center gap-5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
+                <Link href="/" className="hover:text-emerald-500 transition-colors duration-300 relative group/link py-1">
+                  Home
+                  <span className="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all duration-300 group-hover/link:w-full" />
+                </Link>
                 <Link href="/instagram-schrift" className="hover:text-emerald-500 transition-colors duration-300 relative group/link py-1">
                   Instagram Schrift
                   <span className="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all duration-300 group-hover/link:w-full" />
@@ -49,14 +53,29 @@ export default function Header() {
                   WhatsApp Schrift
                   <span className="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all duration-300 group-hover/link:w-full" />
                 </Link>
-                <Link href="/kursiv-schrift-generator" className="hover:text-emerald-500 transition-colors duration-300 relative group/link py-1">
-                  Kursive Schrift
-                  <span className="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all duration-300 group-hover/link:w-full" />
-                </Link>
                 <Link href="/fraktur-font" className="hover:text-emerald-500 transition-colors duration-300 relative group/link py-1">
                   Fraktur Font
                   <span className="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all duration-300 group-hover/link:w-full" />
                 </Link>
+                <div className="relative group/dropdown flex items-center h-full">
+                  <Link href="/tools" className="hover:text-emerald-500 transition-colors duration-300 relative group/link py-2 -my-1">
+                    Tools
+                    <span className="absolute bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all duration-300 group-hover/link:w-full" />
+                  </Link>
+                  <div className="absolute top-[calc(100%-4px)] left-1/2 -translate-x-1/2 opacity-0 invisible group-hover/dropdown:opacity-100 group-hover/dropdown:visible transition-all duration-300 z-50 pt-2">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl shadow-black/5 dark:shadow-black/20 p-1.5 flex flex-col w-48">
+                      <Link href="/schreibschrift-generator" className="px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400 hover:text-emerald-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors">
+                        Schreibschrift
+                      </Link>
+                      <Link href="/fett-schreiben-generator" className="px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400 hover:text-emerald-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors">
+                        Fette Schrift
+                      </Link>
+                      <Link href="/kursiv-schrift-generator" className="px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400 hover:text-emerald-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors">
+                        Kursive Schrift
+                      </Link>
+                    </div>
+                  </div>
+                </div>
                 <Link href="/blog" className="hover:text-emerald-500 transition-colors duration-300 relative group/link py-1">
                   Blog
                   <span className="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all duration-300 group-hover/link:w-full" />
@@ -64,10 +83,6 @@ export default function Header() {
 
               </div>
 
-              <div className="hidden sm:flex items-center gap-2 px-4 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-full text-[10px] font-bold uppercase tracking-widest shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40 hover:scale-105 transition-all duration-300 cursor-default">
-                <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
-                Kostenlos
-              </div>
 
               {/* Mobile Menu Button */}
               <button
@@ -94,7 +109,7 @@ export default function Header() {
                   <svg className="w-4 h-4 text-slate-400 group-hover:text-emerald-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                   </svg>
-                  <span>Startseite</span>
+                  <span>Home</span>
                 </Link>
 
                 <Link
@@ -131,17 +146,6 @@ export default function Header() {
                 </Link>
 
                 <Link
-                  href="/kursiv-schrift-generator"
-                  className="group flex items-center gap-3 px-4 py-3 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50/80 dark:hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-xl transition-all [-webkit-tap-highlight-color:transparent]"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <svg className="w-4 h-4 text-slate-400 group-hover:text-emerald-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-7-9h7m-7 4h7m-7 4h5" />
-                  </svg>
-                  <span>Kursive Schrift</span>
-                </Link>
-
-                <Link
                   href="/fraktur-font"
                   className="group flex items-center gap-3 px-4 py-3 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50/80 dark:hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-xl transition-all [-webkit-tap-highlight-color:transparent]"
                   onClick={() => setIsMenuOpen(false)}
@@ -151,6 +155,46 @@ export default function Header() {
                   </svg>
                   <span>Fraktur Font</span>
                 </Link>
+
+                <div className="flex flex-col">
+                  <Link
+                    href="/tools"
+                    className="group flex items-center gap-3 px-4 py-3 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50/80 dark:hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-xl transition-all [-webkit-tap-highlight-color:transparent]"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <svg className="w-4 h-4 text-slate-400 group-hover:text-emerald-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                    </svg>
+                    <span>Tools</span>
+                  </Link>
+
+                  <div className="pl-11 pr-4 pb-2 flex flex-col gap-1">
+                    <Link
+                      href="/schreibschrift-generator"
+                      className="group flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-emerald-50/50 dark:hover:bg-emerald-500/5 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg transition-all [-webkit-tap-highlight-color:transparent]"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/50 group-hover:bg-emerald-500 transition-colors" />
+                      <span>Schreibschrift</span>
+                    </Link>
+                    <Link
+                      href="/fett-schreiben-generator"
+                      className="group flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-emerald-50/50 dark:hover:bg-emerald-500/5 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg transition-all [-webkit-tap-highlight-color:transparent]"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/50 group-hover:bg-emerald-500 transition-colors" />
+                      <span>Fette Schrift</span>
+                    </Link>
+                    <Link
+                      href="/kursiv-schrift-generator"
+                      className="group flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-emerald-50/50 dark:hover:bg-emerald-500/5 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg transition-all [-webkit-tap-highlight-color:transparent]"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/50 group-hover:bg-emerald-500 transition-colors" />
+                      <span>Kursive Schrift</span>
+                    </Link>
+                  </div>
+                </div>
 
                 <Link
                   href="/blog"
@@ -178,12 +222,7 @@ export default function Header() {
                   <span>Datenschutz</span>
                 </Link>
 
-                <div className="mt-3 mx-3 p-3.5 bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-500/10 dark:to-teal-500/10 rounded-xl border border-emerald-100 dark:border-emerald-500/20">
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">100% Kostenlos</span>
-                  </div>
-                </div>
+
               </div>
             </div>
           )}
