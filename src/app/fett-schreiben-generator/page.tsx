@@ -67,34 +67,58 @@ export default function FettSchreibenGeneratorPage() {
               mainEntity: [
                 {
                   '@type': 'Question',
-                  name: 'Was ist ein Fett Schreiben Generator?',
+                  name: 'Kann ich fetten Text auf Instagram nutzen?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Ein Tool, das normalen Text mithilfe von Unicode-Zeichen in fette Schriftzeichen umwandelt. Diese bleiben auch beim Kopieren in Apps erhalten.',
+                    text: 'Ja. Kopiere den Text und füge ihn in Bio, Beiträge oder Kommentare ein.',
                   },
                 },
                 {
                   '@type': 'Question',
-                  name: 'Wie schreibe ich fett auf Instagram?',
+                  name: 'Funktioniert fetter Text auf WhatsApp?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Tippe deinen Text in unseren Generator ein, kopiere das Ergebnis und füge es einfach in deine Instagram-Bio oder als Caption ein.',
+                    text: 'Ja. Du kannst Unicode-fetten Text problemlos verwenden.',
                   },
                 },
                 {
                   '@type': 'Question',
-                  name: 'Funktioniert das auf allen Geräten?',
+                  name: 'Warum funktioniert fetter Text überall?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Ja, da es sich um Unicode-Standards handelt, wird die fette Schrift auf fast allen modernen Smartphones, Tablets und Computern korrekt angezeigt.',
+                    text: 'Weil er Unicode-Zeichen verwendet und keine echte Schriftformatierung ist.',
                   },
                 },
                 {
                   '@type': 'Question',
-                  name: 'Was ist Unicode Schrift?',
+                  name: 'Ist der Fett Schreiben Generator kostenlos?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Unicode ist ein internationaler Standard für Schriftzeichen. Er ordnet jedem Zeichen (auch dicken Buchstaben) eine eigene ID zu, die von Browsern und Social-Media-Apps verstanden wird.',
+                    text: 'Ja, er ist komplett kostenlos.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Muss ich etwas installieren?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Nein, alles funktioniert direkt im Browser.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Funktioniert das Tool auf dem Handy?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Ja, es ist vollständig mobiloptimiert.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Funktioniert fetter Text überall?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Er funktioniert auf den meisten Plattformen, aber nicht auf allen alten Geräten.',
                   },
                 },
               ],

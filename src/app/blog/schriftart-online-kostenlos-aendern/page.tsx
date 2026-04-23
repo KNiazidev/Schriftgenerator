@@ -19,6 +19,45 @@ export const metadata: Metadata = {
     },
 };
 
+const blogFaqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+        {
+            '@type': 'Question',
+            name: 'Kann ich meine Schrift wirklich ändern, ohne etwas herunterzuladen?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Ja. schriftenpro.de läuft vollständig in deinem Browser. Es gibt keine App, keine Erweiterung und keine Datei zum Herunterladen. Öffne die Seite und fange an, sie zu nutzen. Es funktioniert auf jedem Gerät mit einem modernen Browser.',
+            },
+        },
+        {
+            '@type': 'Question',
+            name: 'Ist der Schriftgenerator komplett kostenlos?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Ja. Er ist zu 100 % kostenlos. Kein Abonnement. Keine versteckten Gebühren. Keine Anmeldung. Du kannst so viele gestylte Texte generieren und kopieren, wie du möchtest.',
+            },
+        },
+        {
+            '@type': 'Question',
+            name: 'Warum sieht meine Schrift auf einem anderen Gerät anders aus?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Verschiedene Geräte stellen Unicode-Zeichen leicht unterschiedlich dar. Die Zeichen sind identisch — nur die visuelle Darstellung variiert je nach Betriebssystem und App. Versuche einen einfacheren Stil, wenn es nicht richtig aussieht.',
+            },
+        },
+        {
+            '@type': 'Question',
+            name: 'Speichert das Tool meinen Text?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Nein. Dein Text wird nirgendwo gespeichert oder aufbewahrt. Alles passiert lokal in deinem Browser. schriftenpro.de sammelt deine Eingaben nicht.',
+            },
+        },
+    ],
+};
+
 export default function BlogArticlePage() {
     return (
         <>
@@ -223,6 +262,10 @@ export default function BlogArticlePage() {
                         </Link>
                     </div>
                 </article>
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(blogFaqSchema) }}
+                />
             </main>
             <Footer />
         </>

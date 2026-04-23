@@ -38,7 +38,7 @@ const faqSchema = {
       name: 'Ist der Schreibschrift Generator kostenlos?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Ja, er ist komplett kostenlos und kann ohne Anmeldung genutzt werden.',
+        text: 'Ja, er ist komplett kostenlos.',
       },
     },
     {
@@ -46,7 +46,7 @@ const faqSchema = {
       name: 'Funktioniert er auf dem Handy?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Ja, er ist mobil-optimiert und funktioniert auf allen modernen Smartphones.',
+        text: 'Ja, er funktioniert auf allen mobilen Geräten.',
       },
     },
     {
@@ -54,15 +54,15 @@ const faqSchema = {
       name: 'Kann ich ihn für Instagram verwenden?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Ja, du kannst die generierte Schrift in deiner Bio, in Captions oder Kommentaren einfügen.',
+        text: 'Ja, für Bios, Kommentare und Captions.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Was ist Schreibschrift?',
+      name: 'Warum sieht mein Text unterschiedlich aus?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Schreibschrift ist ein dekorativer Textstil, der wie handgeschriebener Text aussieht und auf Unicode basiert.',
+        text: 'Nicht alle Plattformen unterstützen Unicode vollständig.',
       },
     },
     {

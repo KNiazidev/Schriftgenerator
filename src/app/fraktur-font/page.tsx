@@ -29,6 +29,61 @@ export const metadata: Metadata = {
     },
 };
 
+const frakturFaqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+        {
+            '@type': 'Question',
+            name: 'Was macht Frakturschriften anders als andere Blackletter-Schriften?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Frakturschriften sind einzigartig durch ihre kunstvollen Buchstabenformen, scharfen Striche und historische gotische Ästhetik, die sie von Standard-Blackletter-Schriften wie Textura oder Schwabacher unterscheiden.',
+            },
+        },
+        {
+            '@type': 'Question',
+            name: 'Kann ich Frakturtext auf Social-Media-Plattformen wie Instagram oder TikTok verwenden?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Ja, du kannst Frakturtext in Social-Media-Beiträge, Profile und Bildunterschriften auf Plattformen wie Instagram, TikTok, Facebook oder YouTube einbauen und so deine Inhalte visuell hervorstechen lassen.',
+            },
+        },
+        {
+            '@type': 'Question',
+            name: 'Gibt es kostenlose Möglichkeiten, Frakturschriften für meine Projekte zu nutzen?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Absolut, es gibt kostenlose Frakturschrift-Sammlungen, die du herunterladen und für Vintage-inspirierte soziale Projekte, künstlerische Kreationen oder dekorative Elemente ohne Kosten nutzen kannst.',
+            },
+        },
+        {
+            '@type': 'Question',
+            name: 'Unterstützen Frakturschriften Sonderzeichen wie Eszett, Umlaute oder langes s?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Ja, viele Frakturschriften umfassen das ISO-Basislateinische Alphabet, Eszett (ß), langes s (ſ), Vokale mit Umlauten und historische Ligaturen für akkurate und traditionelle Blackletter-Typografie.',
+            },
+        },
+        {
+            '@type': 'Question',
+            name: 'Kann ich die Fraktur-Gotische Schrift für professionelle Designprojekte verwenden?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Definitiv. Die Fraktur-Gotische Schrift ist ideal für auffällige Überschriften, künstlerische Designs und Social-Media-Inhalte und verleiht deinen Projekten einen einzigartigen und historischen Charme.',
+            },
+        },
+        {
+            '@type': 'Question',
+            name: 'Gibt es historische Regeln, die ich bei der Verwendung von Frakturschriften beachten sollte?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Ja, einige Frakturvarianten enthalten r rotunda, gestrichene Buchstaben und palatalisierte Konsonanten, mit Regeln für Majuskeln (I, J) und Minuskeln (i, j). Das Verständnis dieser Details kann die historische Genauigkeit deiner Typografie wahren.',
+            },
+        },
+    ],
+};
+
 export default function FrakturFontPage() {
     return (
         <>
@@ -55,6 +110,10 @@ export default function FrakturFontPage() {
                             inLanguage: 'de',
                         }),
                     }}
+                />
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(frakturFaqSchema) }}
                 />
 
             </main>
