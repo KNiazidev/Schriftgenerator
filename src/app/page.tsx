@@ -9,112 +9,10 @@ import Toast from '@/components/Toast';
 import { fontSections } from '@/lib/fontSections';
 import LazySection from '@/components/LazySection';
 import FontSizeSlider from '@/components/FontSizeSlider';
-import ContentSection from '@/components/ContentSection';
 import StatsStrip from '@/components/StatsStrip';
+import ContentSection from '@/components/ContentSection';
 
 const EXAMPLE_TEXT = 'Hallo Welt';
-const homeFaqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Was ist ein Instagram Schriftgenerator?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Ein Instagram Schriftgenerator ist ein Online-Tool, das normalen Text in stilvolle und ausgefallene Schriften umwandelt. Diese Schriften können kopiert und in deine Instagram-Bio, Bildunterschriften, Kommentare oder deinen Profilnamen eingefügt werden, um dein Konto hervorzuheben.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Wie funktioniert ein Instagram Schriftgenerator?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Ein Instagram Schriftgenerator verwendet spezielle Unicode-Zeichen, um stilvolle Texte zu erstellen. Wenn du deinen Text in das Tool eingibst, wird er automatisch in verschiedene Schriftarten umgewandelt, die auf Instagram und anderen Plattformen funktionieren.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Ist der Instagram Schriftgenerator kostenlos?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Die meisten Instagram Schriftgeneratoren sind völlig kostenlos. Du kannst unbegrenzt stylische Texte erstellen, ohne zu bezahlen oder dich anzumelden.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Kann ich die generierten Schriften in meine Instagram-Bio einfügen?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Ja, du kannst die generierte Schrift einfach kopieren und direkt in deine Instagram-Bio, Bildunterschriften, Kommentare oder deinen Profilnamen einfügen.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Funktionieren Instagram-Schriften in Bildunterschriften und Kommentaren?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Ja, ausgefallene Instagram-Schriften funktionieren in Bios, Bildunterschriften, Kommentaren und sogar Direktnachrichten, solange die Plattform Unicode-Zeichen unterstützt.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Warum werden einige Instagram-Schriften nicht richtig angezeigt?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Einige Schriften werden möglicherweise auf bestimmten Geräten nicht korrekt angezeigt, da sie auf Unicode-Symbolen basieren. Ältere Geräte oder Apps unterstützen möglicherweise nicht alle Zeichen.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Ist die Nutzung eines Instagram Schriftgenerators sicher?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Ja, die Nutzung eines Instagram Schriftgenerators ist sicher. Er wandelt nur Text in Unicode-Zeichen um und erfordert kein Passwort oder persönliche Informationen.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Kann ich Instagram-Schriften auf anderen Plattformen verwenden?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Ja, du kannst die generierten Schriften auf TikTok, Facebook, Twitter, WhatsApp und vielen anderen Social-Media-Plattformen verwenden, die Unicode-Text unterstützen.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Beeinflussen ausgefallene Instagram-Schriften die Reichweite?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Instagram-Schriften beeinflussen den Algorithmus nicht direkt. Stilvolle Texte können jedoch Aufmerksamkeit erregen, das Profilerscheinungsbild verbessern und das Engagement der Nutzer steigern.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Gibt es ein Zeichenlimit für Instagram-Bio-Schriften?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Ja, Instagram erlaubt bis zu 150 Zeichen in der Bio. Ausgefallene Schriften zählen als normale Zeichen, stelle also sicher, dass dein Text innerhalb des Limits bleibt.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Warum sehen Instagram-Schriften auf verschiedenen Geräten unterschiedlich aus?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Verschiedene Geräte und Betriebssysteme zeigen Unicode-Zeichen unterschiedlich an. Deshalb können einige Schriften auf Android, iPhone oder Desktop leicht anders aussehen.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Muss ich eine App herunterladen, um Instagram-Schriften zu erstellen?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Nein, die meisten Instagram Schriftgeneratoren sind webbasierte Tools. Du kannst sie direkt in deinem Browser nutzen, ohne eine App herunterzuladen.',
-      },
-    },
-  ],
-};
 
 export default function Home() {
   const [inputText, setInputText] = useState('');
@@ -157,9 +55,9 @@ export default function Home() {
           <div className="absolute bottom-0 left-0 w-72 h-72 bg-teal-200/20 dark:bg-teal-900/10 rounded-full blur-3xl -z-10" />
 
           <div className="container mx-auto px-4 md:px-5 text-center">
-            <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-3 leading-tight">
+            <div className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-3 leading-tight">
               Schriftgenerator – <span className="text-emerald-600 dark:text-emerald-400">Texte online umwandeln</span> sofort
-            </h1>
+            </div>
             <p className="text-slate-600 dark:text-slate-400 max-w-lg mx-auto mb-6 text-sm md:text-base animate-fade-in">
               Erstelle sofort stilvolle, ausgefallene und coole Schriftarten mit über 200 Unicode-Schriften
             </p>
@@ -201,7 +99,7 @@ export default function Home() {
               <section id={`${section.id}-tool`} className="scroll-mt-32">
                 <div className="container mx-auto px-[16px] md:px-[20px]">
                   <div className="max-w-7xl mx-auto mb-4 pb-1">
-                    <h2 className="text-xl md:text-3xl font-bold text-gray-900 dark:text-white flex items-center justify-center md:justify-start gap-3">
+                    <div className="text-xl md:text-3xl font-bold text-gray-900 dark:text-white flex items-center justify-center md:justify-start gap-3">
                       <span className="w-1 h-6 md:h-8 bg-emerald-500 rounded-full" />
                       {section.href ? (
                         <Link href={section.href} className="hover:text-emerald-500 transition-colors">
@@ -210,7 +108,7 @@ export default function Home() {
                       ) : (
                         section.title
                       )}
-                    </h2>
+                    </div>
                   </div>
 
                   {/* Render sub-categories if present */}
@@ -244,7 +142,7 @@ export default function Home() {
                       {/* Sub-category sections */}
                       {section.subCategories.map((subCat) => (
                         <div key={subCat.id} id={`${section.id}-${subCat.id}`} className="mb-6">
-                          <h3 className="text-lg font-bold text-slate-800 dark:text-slate-200 mb-3">
+                          <div className="text-lg font-bold text-slate-800 dark:text-slate-200 mb-3">
                             {subCat.href ? (
                               <Link href={subCat.href} className="hover:text-emerald-500 transition-colors">
                                 {subCat.title}
@@ -252,7 +150,7 @@ export default function Home() {
                             ) : (
                               subCat.title
                             )}
-                          </h3>
+                          </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-4">
                             {subCat.items.map((font) => (
                               <FontCard
@@ -291,12 +189,7 @@ export default function Home() {
           ))}
         </div>
 
-        {/* SEO Content Section */}
         <ContentSection />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}
-        />
       </main>
 
       {/* Floating Back to Top */}

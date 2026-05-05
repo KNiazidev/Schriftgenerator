@@ -18,11 +18,11 @@ const EXAMPLE_TEXT = 'Dein Text';
 
 // Double underline using combining char U+0333
 const doubleUnderlineText = (text: string): string =>
-    text.split('').map(char => char + '\u0333').join('');
+    Array.from(text).map(char => char + '\u0333').join('');
 
 // Aesthetic / spaced
 const aestheticText = (text: string): string =>
-    text.split('').join(' ');
+    Array.from(text).join(' ');
 
 const tiktokFontStyles: TikTokFontStyle[] = [
     // Unicode Math Alphabets

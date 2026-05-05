@@ -16,27 +16,27 @@ interface FrakturFontStyle {
     specialCharsNote?: boolean;
 }
 
-const EXAMPLE_TEXT = 'Dein Text';
+const EXAMPLE_TEXT = 'Your Text';
 
 // ─── Helper: Combining character wrappers ────────────────────────
 const withUnderline = (gen: (t: string) => string) =>
-    (text: string) => gen(text).split('').map(c => c + '\u0332').join('');
+    (text: string) => Array.from(gen(text)).map(c => c + '\u0332').join('');
 const withOverline = (gen: (t: string) => string) =>
-    (text: string) => gen(text).split('').map(c => c + '\u0305').join('');
+    (text: string) => Array.from(gen(text)).map(c => c + '\u0305').join('');
 const withStrikethrough = (gen: (t: string) => string) =>
-    (text: string) => gen(text).split('').map(c => c + '\u0336').join('');
+    (text: string) => Array.from(gen(text)).map(c => c + '\u0336').join('');
 const withDotBelow = (gen: (t: string) => string) =>
-    (text: string) => gen(text).split('').map(c => c + '\u0323').join('');
+    (text: string) => Array.from(gen(text)).map(c => c + '\u0323').join('');
 const withDotAbove = (gen: (t: string) => string) =>
-    (text: string) => gen(text).split('').map(c => c + '\u0307').join('');
+    (text: string) => Array.from(gen(text)).map(c => c + '\u0307').join('');
 const withSlash = (gen: (t: string) => string) =>
-    (text: string) => gen(text).split('').map(c => c + '\u0338').join('');
+    (text: string) => Array.from(gen(text)).map(c => c + '\u0338').join('');
 const withCross = (gen: (t: string) => string) =>
-    (text: string) => gen(text).split('').map(c => c + '\u0334').join('');
+    (text: string) => Array.from(gen(text)).map(c => c + '\u0334').join('');
 const spaced = (gen: (t: string) => string) =>
-    (text: string) => gen(text).split('').join(' ');
+    (text: string) => Array.from(gen(text)).join(' ');
 const mixedFraktur = (text: string) =>
-    text.split('').map((c, i) =>
+    Array.from(text).map((c, i) =>
         i % 2 === 0 ? (fontStyles['fraktur-bold'](c)) : (fontStyles['fraktur'](c))
     ).join('');
 
@@ -45,8 +45,8 @@ const frakturFontStyles: FrakturFontStyle[] = [
     // ━━━━━━━━━━━━ CORE FRAKTUR ━━━━━━━━━━━━
     {
         id: 'fraktur-classic',
-        name: 'Klassische Fraktur',
-        description: 'Traditioneller dünner Blackletter-Stil mit kunstvollen, mittelalterlichen gebrochenen Strichen.',
+        name: 'Classic Fraktur',
+        description: 'The traditional 16th-century German manuscript style.',
         example: { input: 'guten tag', output: '𝔤𝔲𝔱𝔢𝔫 𝔱𝔞𝔤' },
         generator: fontStyles['fraktur'],
         highlighted: true,
@@ -54,8 +54,8 @@ const frakturFontStyles: FrakturFontStyle[] = [
     },
     {
         id: 'bold-fraktur',
-        name: 'Fette Fraktur',
-        description: 'Schwerer und dicker Blackletter — dramatisch, stark, ideal für Überschriften oder Namen.',
+        name: 'Bold Fraktur',
+        description: 'A heavier, thicker version for maximum impact.',
         example: { input: 'Hallo', output: '𝕳𝖆𝖑𝖑𝖔' },
         generator: fontStyles['fraktur-bold'],
         highlighted: true,
@@ -89,8 +89,8 @@ const frakturFontStyles: FrakturFontStyle[] = [
     // ━━━━━━━━━━━━ GOTHIC VARIANTS ━━━━━━━━━━━━
     {
         id: 'gothic-classic',
-        name: 'Gotisch / Blackletter Unicode',
-        description: 'Eckige mittelalterliche Buchstaben, die der traditionellen gotischen Schrift ähneln.',
+        name: 'Gothic / Blackletter',
+        description: 'The dark, standard medieval lettering style.',
         example: { input: 'Burg', output: '𝔅𝔲𝔯𝔤' },
         generator: fontStyles['gothic'],
         highlighted: true,
@@ -194,8 +194,8 @@ const frakturFontStyles: FrakturFontStyle[] = [
     },
     {
         id: 'bold-fraktur-strikethrough',
-        name: 'Verfluchte Fette Fraktur',
-        description: 'Fette Gotisch mit Durchstrich für einen dunklen, Heavy-Metal, verfluchten Textlook.',
+        name: 'Cursed Bold Fraktur',
+        description: 'A creepy, strikethrough text for an eerie vibe.',
         example: { input: 'Dunkel', output: '𝕯̶𝖚̶𝖓̶𝖐̶𝖊̶𝖑̶' },
         generator: withStrikethrough(fontStyles['fraktur-bold']),
         highlighted: true,
@@ -277,8 +277,8 @@ const frakturFontStyles: FrakturFontStyle[] = [
     },
     {
         id: 'royal-fraktur',
-        name: 'Königliche Fraktur',
-        description: 'Klassischer Frakturtext in kunstvollen königlichen Zierrahmen.',
+        name: 'Royal Fraktur',
+        description: 'Elegant letters decorated with intricate borders.',
         example: { input: 'König', output: '꧁ 𝔎ö𝔫𝔦𝔤 ꧂' },
         generator: (text: string) => `꧁ ${fontStyles['fraktur'](text)} ꧂`,
     },
@@ -324,6 +324,41 @@ const frakturFontStyles: FrakturFontStyle[] = [
         example: { input: 'Reich', output: '◤ 𝕽𝖊𝖎𝖈𝖍 ◢' },
         generator: (text: string) => `◤ ${fontStyles['fraktur-bold'](text)} ◢`,
     },
+    {
+        id: 'bracket-fraktur',
+        name: 'Klammer-Fraktur',
+        description: 'Eingerahmt von dekorativen Klammern.',
+        example: { input: 'Buch', output: '【 𝔅𝔲𝔠𝔥 】' },
+        generator: (text: string) => `【 ${fontStyles['fraktur'](text)} 】`,
+    },
+    {
+        id: 'bracket-bold-fraktur',
+        name: 'Fette Klammer-Fraktur',
+        description: 'Fette Fraktur eingerahmt von dicken Klammern.',
+        example: { input: 'Schild', output: '【 𝕾𝖈𝖍𝖎𝖑𝖉 】' },
+        generator: (text: string) => `【 ${fontStyles['fraktur-bold'](text)} 】`,
+    },
+    {
+        id: 'wavy-fraktur',
+        name: 'Wellen-Fraktur',
+        description: 'Fraktur mit Wellen-Dekoration.',
+        example: { input: 'Meer', output: '〰 𝔐𝔢𝔢𝔯 〰' },
+        generator: (text: string) => `〰 ${fontStyles['fraktur'](text)} 〰`,
+    },
+    {
+        id: 'cross-bold',
+        name: 'Kreuz-Gotisch Fett',
+        description: 'Gotisch mit kleinen Kreuzen.',
+        example: { input: 'Klerus', output: '† 𝕶𝖑𝖊𝖗𝖚𝖘 †' },
+        generator: (text: string) => `† ${fontStyles['fraktur-bold'](text)} †`,
+    },
+    {
+        id: 'gothic-hearts',
+        name: 'Gotische Herzen',
+        description: 'Fraktur mit schwarzen Herzen.',
+        example: { input: 'Liebe', output: '🖤 𝔏𝔦𝔢𝔟𝔢 🖤' },
+        generator: (text: string) => `🖤 ${fontStyles['fraktur'](text)} 🖤`,
+    },
 ];
 
 // ─── Component ──────────────────────────────────────────────────
@@ -356,7 +391,7 @@ export default function FrakturFontClient() {
         try {
             await navigator.clipboard.writeText(text);
             setCopiedId(id);
-            setToastMessage('Text kopiert!');
+            setToastMessage('Copied!');
             setShowToast(true);
             setTimeout(() => setCopiedId(null), 2000);
         } catch {
@@ -367,7 +402,7 @@ export default function FrakturFontClient() {
             document.execCommand('copy');
             document.body.removeChild(ta);
             setCopiedId(id);
-            setToastMessage('Text kopiert!');
+            setToastMessage('Copied!');
             setShowToast(true);
             setTimeout(() => setCopiedId(null), 2000);
         }
@@ -379,7 +414,7 @@ export default function FrakturFontClient() {
             .join('\n\n');
         try {
             await navigator.clipboard.writeText(allTexts);
-            setToastMessage('Alle Stile kopiert!');
+            setToastMessage('All styles copied!');
             setShowToast(true);
         } catch {
             const ta = document.createElement('textarea');
@@ -388,7 +423,7 @@ export default function FrakturFontClient() {
             ta.select();
             document.execCommand('copy');
             document.body.removeChild(ta);
-            setToastMessage('Alle Stile kopiert!');
+            setToastMessage('All styles copied!');
             setShowToast(true);
         }
     };
@@ -424,15 +459,13 @@ export default function FrakturFontClient() {
                     <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-display font-extrabold text-slate-900 dark:text-white mb-5 tracking-tight leading-[1.1] animate-slide-up" style={{ animationDelay: '0.1s' }}>
                         Fraktur{' '}
                         <span className="relative inline-block">
-                            <span className="gradient-text-emerald">Schrift</span>
+                            <span className="gradient-text-emerald">Font</span>
                             <span className="absolute -bottom-1 left-0 right-0 h-[3px] bg-gradient-to-r from-emerald-400 via-green-400 to-teal-400 rounded-full opacity-40" />
                         </span>
                         {' '}Generator
                     </h1>
                     <p className="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto mb-10 text-sm md:text-[15px] font-normal leading-relaxed animate-slide-up" style={{ animationDelay: '0.2s' }}>
-                        Eine Frakturschrift ist eine klassische altdeutsche gebrochene Schrift mit kunstvollen, gebrochenen Strichen.
-                        Verwandle deinen normalen Text sofort in schöne Fraktur-Unicode-Zeichen —
-                        keine Schriftinstallation nötig.
+                        Verwandeln Sie Ihren normalen Text sofort in wunderschöne, fette gotische Buchstaben. Perfekt für Ihre Instagram-Bio, den Discord-Server oder kreative Gaming-Namen.
                     </p>
 
                     {/* ─── Input Card ─── */}
@@ -443,12 +476,12 @@ export default function FrakturFontClient() {
                                 id="fraktur-text-input"
                                 value={inputText}
                                 onChange={(e) => setInputText(e.target.value.slice(0, 500))}
-                                placeholder="Gib hier deinen Text ein..."
+                                placeholder="Geben Sie hier Ihren normalen Text ein..."
                                 className="w-full px-6 py-6 md:py-8 text-xl md:text-2xl font-display font-bold text-slate-900 dark:text-white bg-transparent border-0 focus:outline-none focus:ring-0 resize-none min-h-[100px] md:min-h-[150px] text-center placeholder:text-slate-200 dark:placeholder:text-slate-800 transition-all"
                                 rows={1}
                             />
                             {inputText && (
-                                <button onClick={() => setInputText('')} className="absolute top-5 right-5 p-2 text-slate-400 hover:text-red-500 rounded-xl bg-slate-50/80 dark:bg-slate-800/80 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all duration-300 hover:rotate-90" aria-label="Text löschen">
+                                <button onClick={() => setInputText('')} className="absolute top-5 right-5 p-2 text-slate-400 hover:text-red-500 rounded-xl bg-slate-50/80 dark:bg-slate-800/80 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all duration-300 hover:rotate-90" aria-label="Clear text">
                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
                                 </button>
                             )}
@@ -467,11 +500,11 @@ export default function FrakturFontClient() {
                             <div className="flex items-center justify-between mb-5">
                                 <div className="flex items-center gap-2">
                                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                                    <span className="text-[10px] font-semibold text-emerald-400/60 uppercase tracking-[0.2em]">Live-Vorschau</span>
+                                    <span className="text-[10px] font-semibold text-emerald-400/60 uppercase tracking-[0.2em]">Ihr Fraktur-Text</span>
                                 </div>
                                 <button onClick={() => handleCopy(heroPreview, 'hero-preview')} className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all duration-300 active:scale-[0.97] ${copiedId === 'hero-preview' ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/30' : 'bg-white/[0.07] text-white/80 hover:bg-emerald-500 hover:text-white hover:shadow-lg hover:shadow-emerald-500/25 border border-white/[0.06] hover:border-emerald-500/50'}`}>
                                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-                                    {copiedId === 'hero-preview' ? 'Kopiert ✓' : 'Kopieren'}
+                                    {copiedId === 'hero-preview' ? 'Kopiert ✓' : 'Text kopieren'}
                                 </button>
                             </div>
                             <p className="text-white font-medium leading-relaxed break-words whitespace-pre-wrap text-center min-h-[3rem] flex items-center justify-center" style={{ fontSize: `${fontSize + 4}px` }}>{heroPreview}</p>
@@ -490,7 +523,7 @@ export default function FrakturFontClient() {
                         <div className="flex items-center gap-3">
                             <span className="w-1 h-7 md:h-8 bg-gradient-to-b from-emerald-400 to-teal-500 rounded-full" />
                             <h2 className="text-xl md:text-2xl font-display font-bold text-slate-900 dark:text-white">
-                                Alle Fraktur- &amp; Gotik-Stile
+                                Wählen Sie Ihren Fraktur-Stil
                             </h2>
                             <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800/60 px-2.5 py-1 rounded-full border border-slate-200/50 dark:border-slate-700/30">{frakturFontStyles.length} Stile</span>
                         </div>
@@ -505,24 +538,18 @@ export default function FrakturFontClient() {
                             const generatedText = font.generator(displayText);
                             const isCopied = copiedId === font.id;
                             return (
-                                <div key={font.id} className={`group relative bg-white dark:bg-slate-900/60 rounded-2xl border transition-all duration-500 hover:shadow-xl hover:-translate-y-0.5 overflow-hidden shimmer-on-hover backdrop-blur-sm ${font.highlighted ? 'border-emerald-500/30 shadow-lg shadow-emerald-500/[0.06] ring-1 ring-emerald-500/10' : 'border-slate-200/50 dark:border-slate-800/40 hover:border-emerald-500/25 hover:shadow-emerald-500/[0.04]'}`} style={{ animationDelay: `${idx * 0.03}s`, animation: 'fraktur-fade-in 0.4s ease-out both' }}>
-                                    {font.highlighted && (<div className="absolute top-3 right-3 px-2.5 py-1 bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-[9px] font-bold uppercase tracking-widest rounded-full shadow-lg shadow-emerald-500/25">Beliebt</div>)}
-                                    <div className="p-5 md:p-6">
-                                        <div className="flex items-center gap-2 mb-2">
-                                            <span className={`w-1.5 h-1.5 rounded-full transition-colors duration-300 ${font.highlighted ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-600 group-hover:bg-emerald-500'}`} />
-                                            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400 group-hover:text-emerald-500 transition-colors duration-300">{font.name}</p>
-                                        </div>
-                                        <p className="text-[13px] text-slate-400 dark:text-slate-500 mb-3 leading-relaxed">{font.description}</p>
-                                        <div className="text-xs text-slate-400 mb-3 bg-slate-50/80 dark:bg-slate-800/40 rounded-xl px-4 py-2.5 border border-slate-100/80 dark:border-slate-700/30">
-                                            <span className="text-slate-500 dark:text-slate-400 font-medium">{font.example.input}</span>
-                                            <span className="mx-2 text-emerald-400">→</span>
-                                            <span className="text-slate-900 dark:text-white font-medium">{font.example.output}</span>
-                                        </div>
-                                        <div className="text-slate-900 dark:text-white font-medium leading-relaxed mb-4 break-words min-h-[2.5rem] flex items-center" style={{ fontSize: `${fontSize}px` }}>
-                                            <span className="line-clamp-2">{generatedText}</span>
-                                        </div>
-                                        {font.specialCharsNote && (<p className="text-[10px] text-slate-400 dark:text-slate-600 mb-3 italic">Sonderzeichen werden als Standard angezeigt</p>)}
-                                        <button onClick={() => handleCopy(generatedText, font.id)} className={`w-full py-3 md:py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all duration-300 active:scale-[0.98] ${isCopied ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/25' : 'bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 hover:bg-gradient-to-r hover:from-emerald-500 hover:to-teal-500 hover:text-white hover:shadow-lg hover:shadow-emerald-500/25 border border-slate-200/50 dark:border-slate-700/30 hover:border-transparent'}`}>
+                                <div key={font.id} className="bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200/60 dark:border-slate-800/60 p-4 transition-all hover:border-emerald-500/30 shadow-sm hover:shadow-md" style={{ animationDelay: `${idx * 0.03}s`, animation: 'fraktur-fade-in 0.4s ease-out both' }}>
+                                    <div className="text-[11px] font-semibold uppercase tracking-[0.05em] text-slate-500 dark:text-slate-400 mb-2 ml-1">
+                                        {font.name}
+                                    </div>
+                                    <div 
+                                        onClick={() => handleCopy(generatedText, font.id)}
+                                        className="w-full bg-slate-50 dark:bg-slate-800/40 p-4 rounded-lg cursor-pointer hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors flex items-center justify-between group/box border border-slate-100 dark:border-slate-700/50"
+                                    >
+                                        <span className="text-slate-900 dark:text-white break-all leading-relaxed" style={{ fontSize: `${fontSize}px` }}>
+                                            {generatedText}
+                                        </span>
+                                        <button className={`shrink-0 ml-4 text-xs font-bold px-3 py-1.5 rounded-md transition-all ${isCopied ? 'bg-emerald-500 text-white scale-95' : 'bg-white dark:bg-slate-700 text-slate-500 dark:text-slate-300 shadow-sm border border-slate-200 dark:border-slate-600 group-hover/box:border-emerald-500/50 group-hover/box:text-emerald-600 dark:group-hover/box:text-emerald-400'}`}>
                                             {isCopied ? 'Kopiert ✓' : 'Kopieren'}
                                         </button>
                                     </div>
@@ -543,98 +570,192 @@ export default function FrakturFontClient() {
                 <div className="container mx-auto px-4 md:px-6 max-w-4xl">
                     <div className="prose prose-slate dark:prose-invert max-w-none">
 
-                        {/* Einleitungsabschnitt */}
+                        {/* What Is a Fraktur Font Generator? */}
                         <div className="mb-16 reveal">
-                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400">
-                                Wenn mich Leute nach Frakturschrift fragen, erkläre ich es als kreative Möglichkeit, Nachrichten, Profile und Benutzernamen interessanter zu gestalten. Diese Frakturschriften ähneln alten Zeichen aus dem Mittelalter, aber heute erstellt ein einfaches Tool diese Art von besonderem Text mithilfe von Unicode-Zeichen. Diese einzigartigen Zeichencodes helfen dem Computer, den Stil zu verstehen, während sie für menschliche Augen trotzdem ansprechend aussehen. Einmal generiert, können sie in sozialen Medien als auffällige Beiträge gepostet werden, die wirklich herausstechen.
+                            <h2 className="text-2xl md:text-3xl font-display font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">Was ist ein Fraktur Font Generator?</h2>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Ein Fraktur Font Generator ist ein hochspezialisiertes Online-Tool zur Erstellung von Typografie. Es verwandelt Ihre standardmäßigen Tastaturbuchstaben schnell in auffällige mittelalterliche und historische Typografie. So können Sie sofort wunderschöne Vintage-Textdesigns für jedes digitale Projekt erstellen.
+                            </p>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Dieser leistungsstarke Fraktur Text Generator benötigt absolut keine komplizierten Software-Downloads. Stattdessen funktioniert er komplett in Ihrem bevorzugten Webbrowser auf jedem modernen Gerät. Folglich kann jeder in Sekundenschnelle atemberaubende gotische Designs ohne technische Kenntnisse erstellen.
+                            </p>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Millionen von kreativen Menschen nutzen diesen Altdeutsche Schrift Generator täglich. Gamer, Grafikdesigner und Social-Media-Influencer lieben die fette, dramatische Ästhetik. Die schweren, dunklen Buchstaben ziehen in überfüllten digitalen Räumen sofort die Aufmerksamkeit auf sich.
                             </p>
                             <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400">
-                                Genauer betrachtet tragen Fraktur, Gotisch und Blackletter eine faszinierende Geschichte, die bis ins Mittelalter zurückreicht. Dieser markante Schreibstil entstand in verschiedenen europäischen Kulturen, insbesondere in Deutschland und Skandinavien. Die Frakturschrift ist bekannt für ihre kunstvollen, fetten Buchstabenformen mit scharfen, eckigen Strichen. Sie wurde während des Mittelalters und der Renaissance häufig im Druck verwendet, obwohl ihre Beliebtheit mit dem Aufkommen moderner Schriftarten nachließ.
-                            </p>
-                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400">
-                                Trotzdem haben Frakturschriften einen besonderen Platz in Designprojekten, die ein Gefühl von Tradition, Erbe und gotischer Ästhetik hervorrufen. Ich habe sie persönlich in Vintage-inspirierten Designs, Buchcovern und dekorativen Elementen verwendet, um historischen Charme zu verleihen. Auch bei reduzierter Verbreitung in der alltäglichen Kommunikation funktionieren sie wunderbar auf digitalen Plattformen und in sozialen Medien. Viele gotische Textgeneratoren helfen dabei, diese einzigartige Schrift in kreative Beiträge, Profile und künstlerische Kreationen einzubauen. Durch durchdachten und gezielten Einsatz können Sie Ihre digitalen Inhalte mit einem reizvollen, nostalgischen Ambiente versehen.
+                                Zusätzlich verwenden professionelle Tätowierer ihn häufig, um dunkle Schriftideen einfach in der Vorschau anzuzeigen. Er bietet eine schnelle, zuverlässige Möglichkeit, verschiedene historische Textstile zu testen. Letztendlich ist es das perfekte Werkzeug, um tiefe, historische Typografie online zu erkunden.
                             </p>
                         </div>
 
-                        {/* Anleitung */}
+                        {/* How Does It Work? */}
                         <div className="mb-16 reveal">
-                            <h2 className="text-2xl md:text-3xl font-display font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">So verwendest du den Fraktur-Schriftgenerator</h2>
-                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400">
-                                Ich empfehle Anfängern immer, zunächst mit verschiedenen Texten im obigen Eingabefeld zu experimentieren und zu beobachten, wie sie in verschiedenen Frakturschriften erscheinen. Der Fraktur-Schriftgenerator lässt dir Zeit zum Erkunden, dann wählst du den Stil, der am besten zu dir passt. Danach wendest du deine bevorzugten Texteinstellungen an, passt Farben und Hintergrund an und lädst deine fertig gestaltete Version herunter. Das Beste daran ist, dass unser Fraktur-Textgenerator eine Frakturschrift erzeugt, die du einfach kopieren und in soziale Medien, Textnachrichten auf iPhones und Android-Geräten und sogar Online-Spiele wie Fortnite und Roblox einfügen kannst.
+                            <h2 className="text-2xl md:text-3xl font-display font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">Wie funktioniert es?</h2>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Unser Tool verlässt sich vollständig auf ein fortschrittliches Unicode-Zeichen-Mapping-System. Zuerst geben Sie Ihre Standardbuchstaben in das einfache Online-Textfeld ein. Als nächstes ordnet das Tool diese bestimmten mathematischen alphanumerischen Symbolen zu, die online verborgen sind.
+                            </p>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Dieser clevere Prozess erzeugt die perfekte visuelle Illusion einer brandneuen Schriftart. Sie generieren jedoch tatsächlich spezielle Symbole, die bereits im Internet integriert sind. Daher müssen Sie niemals tatsächliche Schriftart-Dateien herunterladen oder lokal installieren.
                             </p>
                             <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400">
-                                Um den Text zu teilen, folge diesen Schritten: Gib deinen Text im Eingabefeld ein, klicke oben rechts im Ausgabefeld auf Kopieren, oder kopiere den formatierten Text manuell durch Rechtsklick oder STRG + C, um ihn in die Zwischenablage zu speichern. Gehe dann zu deinem Lieblingskanal, Messenger oder einer der verschiedenen Plattformen, füge den Frakturtext ein und poste ihn. Ich persönlich bevorzuge einen Desktop-Browser für die Erstellung, da einige Frakturschriften und Frakturbuchstaben auf Mobilgeräten möglicherweise nicht korrekt angezeigt werden. Du kannst deinen Text auch in einer großen Auswahl an Schriften vorschauen, deinen Favoriten auswählen und schnell darauf zugreifen — ohne Aufwand, jederzeit und überall, 100% kostenlos. Das macht es nützlich nicht nur zum Spaß, sondern auch für akademische Veröffentlichungen, Museumsausstellungen und <a href="https://www.behance.net/search/projects/cultural%20festival" target="_blank" rel="noopener noreferrer" className="text-emerald-500 hover:text-emerald-600 underline transition-colors">kulturelles Festival-Branding</a>.
+                                Es ist sehr wichtig, Klartext und Schriftart-Dateien vollständig zu unterscheiden. Normale Schriftdateien ändern nur, wie Ihr persönlicher Computer einfache Wörter anzeigt. Da unser Tool Fraktur-Unicode-Zeichen verwendet, reist das einzigartige Design überall perfekt mit.
                             </p>
                         </div>
 
-                        {/* Verwandte Stile */}
+                        {/* How to Use the SchriftenPro Fraktur Generator */}
                         <div className="mb-16 reveal">
-                            <h2 className="text-2xl md:text-3xl font-display font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">Verwandte Stile rund um Fraktur entdecken</h2>
-                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400">
-                                Bei der Arbeit mit Fraktur entdecke ich oft verwandte Stile, die eigenständig aussehen und sich dennoch wunderbar dazu kombinieren lassen. Diese Textstile haben meist ein dunkles, eckiges und markantes Aussehen, ähnlich wie klassische Textzeichen aus gotischen Traditionen. Zum Beispiel können Fett (Serif) oder Fett / Kursiv (Serif) eine starke Betonung hinzufügen, während Fette Kursivschrift und Abwechselnde Kursivschrift einen sanften, aber dramatischen Touch mit abwechselndem Rhythmus verleihen. Sogar kreative Optionen wie Cherokee, Letterlike und Titel-Stile bringen etwas Ungewöhnliches. Ich habe persönlich Sätze wie „Hallo Text mein alter Freund“ in Kapitälchen, einfachen Kapitälchen, verspieltem Ransom-Stil und sogar Keilschrift getestet, um Ergebnisse zu vergleichen. Wenn du nach weiteren Ideen jenseits von Gotisch suchst, kannst du jederzeit die Hauptliste auf der Startseite im Vorschaumodus erkunden.
-                            </p>
+                            <h2 className="text-2xl md:text-3xl font-display font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">Wie man den SchriftenPro Fraktur Generator benutzt</h2>
+                            <ol className="list-decimal pl-5 text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-2">
+                                <li>Geben Sie zuerst Ihren Text in das Haupteingabefeld ein.</li>
+                                <li>Durchsuchen Sie als nächstes die Liste und wählen Sie Ihren bevorzugten Fraktur-Stil.</li>
+                                <li>Klicken Sie abschließend auf die Kopieren-Schaltfläche und fügen Sie den Text überall ein.</li>
+                            </ol>
+                        </div>
 
-                            <h3 className="text-xl md:text-2xl font-display font-bold text-slate-900 dark:text-white mt-10 mb-5 tracking-tight">Fette Stile entdecken</h3>
+                        {/* Where Can You Use Fraktur Text? */}
+                        <div className="mb-16 reveal">
+                            <h2 className="text-2xl md:text-3xl font-display font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">Wo können Sie Fraktur-Text verwenden?</h2>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Sie können diese einzigartigen Buchstaben heute problemlos auf allen großen sozialen Netzwerken verwenden. Zum Beispiel zieht eine Fraktur-Schriftart für Instagram-Bios sofort die Aufmerksamkeit der Follower auf sich. Ebenso lieben Gamer es absolut, eine Fraktur-Schriftart für Discord-Servernamen zu verwenden.
+                            </p>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Der dramatische Text funktioniert auch perfekt auf TikTok, WhatsApp und Twitter/X. Da die fetten Symbole Standard-Unicode verwenden, werden sie überall richtig angezeigt, wo Sie sie einfügen. Somit zeigen moderne Smartphones jedem problemlos Ihre dunkle, historische Ästhetik.
+                            </p>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Grafikdesigner verlassen sich auch stark auf dieses praktische Tool für schnelle visuelle Mockups. Sie können schnell benutzerdefinierten Text für Heavy-Metal- oder Gothic-Ästhetik generieren. Darüber hinaus verwenden aggressive Musikbands die Beschriftung, um einprägsame, auffällige Branding-Materialien zu erstellen.
+                            </p>
                             <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400">
-                                Die Nutzung des <a href="https://schriftenpro.de/" target="_blank" rel="noopener noreferrer" className="text-emerald-500 hover:text-emerald-600 underline transition-colors">Fraktur-Textkonverters</a> ist einfach: Gib deinen Text im Eingabefeld ein, überprüfe das Ergebnis im Ausgabefeld und wähle aus vielen fetten Textstilen. Du kannst Wörter in gotischen Buchstaben mit Fraktur erstellen oder stärker mit Fetter Fraktur in fetten gotischen Buchstaben arbeiten. Wenn du etwas Wildes willst, probiere Verfluchten Text, der wirklich verflucht aussieht, oder wähle Fetten Text für ein sauberes, fettes Ergebnis. Du kannst auch eine Kursivschrift mit Kursiv generieren, Italic für glänzenden kursiven Text verwenden oder mit Kleinem Text in tiefgestellten Versionen experimentieren. Für kreatives Branding bieten sich Kapitälchentext in GROßBUCHSTABEN, Blasentext, der sich umkreist anfühlt, Rückwärtstext oder Kopfübertext an. Wenn du neugierig auf zusätzliche Unicode-Textoptionen bist, erkunde den vollständigen <a href="https://schriftenpro.de/" target="_blank" rel="noopener noreferrer" className="text-emerald-500 hover:text-emerald-600 underline transition-colors">Schriftgenerator</a>, um deine Stilideen zu erweitern.
+                                Viele kreative Menschen nutzen es auch, um ihre zukünftige Körperkunst zu planen. Sie können Ihre mittelalterlichen und germanischen Tattoo-Ideen vor dem Stechen einfach visualisieren. Wenn Sie nach weiteren eleganten Stilen suchen, bietet unser <a href="/schreibschrift-generator" className="text-emerald-500 hover:text-emerald-600 underline transition-colors">Schreibschrift Generator</a> ähnliche kreative Möglichkeiten für Ihr tägliches digitales Leben.
                             </p>
                         </div>
 
-                        {/* Wo teilen */}
+                        {/* Fraktur vs. Gothic vs. Blackletter */}
                         <div className="mb-16 reveal">
-                            <h2 className="text-2xl md:text-3xl font-display font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">Wo du deinen Frakturtext teilen kannst</h2>
+                            <h2 className="text-2xl md:text-3xl font-display font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">Fraktur vs. Gotisch vs. Blackletter — Was ist der Unterschied?</h2>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Viele Menschen verwenden diese alten typografischen Begriffe heutzutage völlig austauschbar. Die Geschichte der Blackletter-Typografie zeigt jedoch, dass sie tatsächlich deutlich unterschiedliche Bedeutungen haben. Daher kann Ihnen das Verständnis des wahren Unterschieds helfen, den perfekten historischen Stil zu wählen.
+                            </p>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Erstens ist <strong>Blackletter</strong> (Gebrochene Schrift) die große übergreifende Kategorie für alle schweren mittelalterlichen Schriften. Sie umfasst die gesamte historische Familie dunkler, dicker europäischer Schreibstile. Folglich sind sowohl Gotisch als auch Fraktur einfach spezifische, einzigartige Arten der Blackletter-Typografie.
+                            </p>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                <strong>Gotisch</strong> bezieht sich typischerweise auf die allerfrühesten europäischen mittelalterlichen Schreibformen. Es weist abgerundete, geschwungene Kurven auf, die eng mit sehr dicken, schweren vertikalen Linien gemischt sind. Im Gegensatz dazu ist <strong>Fraktur</strong> ein hochdekorativer deutscher Zweig der Blackletter-Familie.
+                            </p>
                             <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400">
-                                Sobald du Frakturtext erstellt hast<a href="https://schriftenpro.de/instagram-schrift" target="_blank" rel="noopener noreferrer" className="text-emerald-500 hover:text-emerald-600 underline transition-colors">,</a> kannst du ihn überall posten, wo du normalerweise schreibst oder normalen Text einfügst. Er funktioniert gut in sozialen Medien, einschließlich Profilnamen, Kommentaren und Beiträgen. Beliebte Plattformen, die ich oft nutze, sind Facebook, Twitter, Instagram — und für Instagram kannst du deinen <a href="https://schriftenpro.de/instagram-schrift" target="_blank" rel="noopener noreferrer" className="text-emerald-500 hover:text-emerald-600 underline transition-colors">Instagram-Bio-Text</a>, Profilnamen oder Instagram-Bildunterschriften gestalten. Du kannst ihn auch auf TikTok, YouTube, WhatsApp, SnapChat und Discord-Chats teilen. Über soziale Medien hinaus kann Frakturtext in Textnachrichten, E-Mails oder anderen Bereichen erscheinen, in denen du möchtest, dass dein Text heraussticht und einzigartig wirkt.
+                                Fraktur zeichnet sich durch deutliche gebrochene Linien und unglaublich scharfe, dramatische künstlerische Winkel aus. Unser praktisches Fraktur-Tool enthält wunderschöne Variationen all dieser Stile. Letztendlich können Sie ganz einfach den genauen historischen Look für Ihr Projekt wählen.
                             </p>
                         </div>
 
-                        {/* Warum wertvoll */}
+                        {/* The History of Fraktur Font */}
                         <div className="mb-16 reveal">
-                            <h2 className="text-2xl md:text-3xl font-display font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">Warum Frakturschriften wertvoll sind</h2>
-                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400">
-                                Frakturschriften haben eine besondere ästhetische Anziehungskraft, die jedem Design einen einzigartigen, historischen Charme verleiht. Ihre Vielseitigkeit macht sie perfekt für Vintage-inspirierte soziale Projekte oder dekorative Elemente. Mit digitaler Integration können Sie Frakturtext in Social-Media-Beiträge, Profile oder künstlerische Kreationen einbauen. Viele Leute erkunden eine Sammlung kostenloser Frakturschrift-Optionen, die großartig sind, um Projekte ohne Kosten zu verbessern. Die Fraktur-Gotische Schrift ermöglicht es Ihnen, auffällige Überschriften, künstlerische Designs und fesselnde Social-Media-Inhalte zu erstellen, die wirklich herausstechen.
+                            <h2 className="text-2xl md:text-3xl font-display font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">Die Geschichte der Fraktur-Schrift</h2>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Die reiche Geschichte dieses wunderschönen Textes beginnt im Deutschland des 16. Jahrhunderts. Kaiser Maximilian I. gab die allerersten einzigartigen Fraktur-Schriftarten für königliche Zwecke in Auftrag. Bald wurde es der unangefochtene Standard für die gesamte deutsche Drucktradition.
+                            </p>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Hunderte von Jahren lang verwendeten fast alle deutschen Bücher diese scharfen, gebrochenen Buchstaben. Der dramatische Stil fing den bemerkenswert starken, künstlerischen Nationalgeist der Kultur perfekt ein. Die geliebte Schriftart erlebte jedoch Mitte des 20. Jahrhunderts einen starken Rückgang.
+                            </p>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Moderne, einfachere Schriftarten ersetzten sie schließlich vollständig für das alltägliche Lesen und den kommerziellen Druck. Die Menschen fanden Standard-Lateinbuchstaben auf digitalen Bildschirmen einfach viel leichter zu lesen. Daher verschwanden die alten gebrochenen Buchstaben langsam aus dem Mainstream-Gebrauch.
                             </p>
                             <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400">
-                                Über die visuelle Anziehungskraft hinaus sind Frakturschriften im ISO-Basislateinischen Alphabet verwurzelt, enthalten aber auch das Eszett (ß) in ſʒ-Form, Vokale mit Umlauten und das lange s (ſ). Einige Stile weisen Varianten wie r rotunda und Ligaturen aus der Kursivhandschrift auf, mit Regeln für die korrekte Verwendung. Historische Majuskeln (I, J) und Minuskeln (i, j) können sich unterscheiden, während Blackletter-Schriften Details im Kleinbuchstaben o, Bogen oder gebrochenen Elementen zeigen. In dänischen Texten wurde das ø dem ö im Deutschen oder Schwedischen während des 16. Jahrhunderts vorgezogen. Die lettische Variante bis in die 1920er Jahre fügte zusätzliche Zeichen mit diakritischen Zeichen hinzu, darunter gestrichene Buchstaben (Ꞡ, ꞡ, Ꞣ, ꞣ, Ł, ł, Ꞥ, ꞥ, Ꞧ, ꞧ) und palatalisierte Konsonanten (Ģ, ģ, Ķ, ķ, Ļ, ļ, Ņ, ņ, Ŗ, ŗ). Gestrichene Varianten von S, ſ unterscheiden stimmhafte Zischlaute, stimmlose Zischlaute, Affrikaten, während Akzente (à, â, ê, î, ô, û) und Digraphen (ah, eh) für lange Vokale (Ā, ā, Ē, ē, Ī, ī, Ō, ō, Ū, ū) verwendet werden. Einige sorbische Orthografie vor 1950 verwendet diese Formen ebenfalls für Klarheit und Stil.
+                                Heute erleben wir jedoch eine massive digitale Wiederbelebung dieser klassischen Designs. Kreative Menschen auf der ganzen Welt lieben das starke, rebellische Gefühl der alten historischen Buchstaben. Jetzt bringt unser modernes Tool diese reiche Geschichte direkt auf Ihre persönliche Tastatur.
+                            </p>
+                        </div>
+
+                        {/* Why Use SchriftenPro's Fraktur Generator? */}
+                        <div className="mb-16 reveal">
+                            <h2 className="text-2xl md:text-3xl font-display font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">Warum den Fraktur Generator von SchriftenPro verwenden?</h2>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400">
+                                Wir bieten ein völlig kostenloses Tool ohne nervige Downloads. Darüber hinaus verlässt sich unser sicheres Tool ausschließlich auf den Standard des <a href="https://home.unicode.org/" target="_blank" rel="noopener noreferrer" className="text-emerald-500 hover:text-emerald-600 underline transition-colors">Unicode Consortium</a>, was eine perfekte Gerätekompatibilität gewährleistet. Als etablierte Experten in der deutschen typografischen Tradition bieten wir stolz über 40 einzigartige Stile an.
+                            </p>
+                        </div>
+
+                        {/* Fraktur Font for Instagram, Discord & Social Media */}
+                        <div className="mb-16 reveal">
+                            <h2 className="text-2xl md:text-3xl font-display font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">Fraktur-Schrift für Instagram, Discord & Social Media</h2>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Das Aufwerten Ihrer Social-Media-Profile ist jetzt unglaublich schnell und überraschend einfach. Sie können eine wunderschöne Fraktur-Schrift generieren oder unsere <a href="/instagram-schrift" className="text-emerald-500 hover:text-emerald-600 underline transition-colors">Instagram Schrift</a> nutzen, um Ihre Bio hervorzuheben. Da die Buchstaben so bemerkenswert fett sind, wird Ihr Profil sofort auffallen.
+                            </p>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Gamer verwenden das Text-Tool auch häufig für ihre kompetitiven Online-Identitäten. Sie können schnell eine auffällige Fraktur-Schrift für Discord-Benutzernamen und -Kanäle erstellen. Darüber hinaus sieht der dunkle Gothic-Text in viralen YouTube-Videotiteln erstaunlich aus.
+                            </p>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400 mb-4">
+                                Diese einzigartige Typografie hilft Ihnen, ganz einfach eine einprägsame digitale persönliche Marke aufzubauen. Follower werden Ihre deutliche, aggressive und historische Ästhetik auf verschiedenen Plattformen sofort erkennen. So können Sie ganz einfach ein einheitliches visuelles Thema auf all Ihren Profilen beibehalten.
+                            </p>
+                            <p className="text-[17px] leading-relaxed text-slate-600 dark:text-slate-400">
+                                Sie müssen jedoch immer daran denken, dekorativen Text auf Ihren Profilen überlegt einzusetzen. Screenreader haben manchmal Schwierigkeiten, diese hochkomplexen mathematischen alphanumerischen Symbole zu lesen. Halten Sie daher Ihre wichtigen Informationen normal und verwenden Sie Fraktur ausschließlich zur visuellen Dekoration.
                             </p>
                         </div>
 
                         {/* FAQ-Bereich */}
                         <div className="mt-16 reveal">
                             <div className="text-center mb-10">
-                                <h2 className="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight">Häufig gestellte <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-500">Fragen</span></h2>
+                                <h2 className="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight">Häufig gestellte <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-500">Fragen</span> zu Fraktur-Schriften</h2>
                                 <div className="w-16 h-1 bg-gradient-to-r from-emerald-400 to-teal-500 mx-auto rounded-full" />
                             </div>
                             <div className="grid grid-cols-1 gap-4 max-w-4xl mx-auto">
                                 {[
                                     {
-                                        q: 'Was macht Frakturschriften anders als andere Blackletter-Schriften?',
-                                        a: 'Frakturschriften sind einzigartig durch ihre kunstvollen Buchstabenformen, scharfen Striche und historische gotische Ästhetik, die sie von Standard-Blackletter-Schriften wie Textura oder Schwabacher unterscheiden.'
+                                        q: 'Was ist ein Fraktur Font Generator?',
+                                        a: 'Es ist ein kostenloses Online-Tool, das normalen Text in Fraktur-Buchstaben umwandelt. Sie können die atemberaubenden Ergebnisse einfach kopieren und überall einfügen, wo Sie möchten.'
                                     },
                                     {
-                                        q: 'Kann ich Frakturtext auf Social-Media-Plattformen wie Instagram oder TikTok verwenden?',
-                                        a: 'Ja, du kannst Frakturtext in Social-Media-Beiträge, Profile und Bildunterschriften auf Plattformen wie Instagram, TikTok, Facebook oder YouTube einbauen und so deine Inhalte visuell hervorstechen lassen.'
+                                        q: 'Wie funktioniert der Fraktur Font Generator?',
+                                        a: 'Das Tool ersetzt Ihre Tastaturbuchstaben sofort durch passende Unicode-Symbole. Daher behält der Text seinen einzigartigen Stil, ohne dass komplexe Schriftart-Downloads erforderlich sind.'
                                     },
                                     {
-                                        q: 'Gibt es kostenlose Möglichkeiten, Frakturschriften für meine Projekte zu nutzen?',
-                                        a: 'Absolut, es gibt kostenlose Frakturschrift-Sammlungen, die du herunterladen und für Vintage-inspirierte soziale Projekte, künstlerische Kreationen oder dekorative Elemente ohne Kosten nutzen kannst.'
+                                        q: 'Wo kann ich Fraktur-Text verwenden?',
+                                        a: 'Sie können den Text perfekt auf Instagram, Discord, TikTok und WhatsApp verwenden. Er funktioniert auch einwandfrei in grundlegenden Textdokumenten und kompetitiven Online-Multiplayer-Spielen.'
                                     },
                                     {
-                                        q: 'Unterstützen Frakturschriften Sonderzeichen wie Eszett, Umlaute oder langes s?',
-                                        a: 'Ja, viele Frakturschriften umfassen das ISO-Basislateinische Alphabet, Eszett (ß), langes s (ſ), Vokale mit Umlauten und historische Ligaturen für akkurate und traditionelle Blackletter-Typografie.'
+                                        q: 'Was ist der Unterschied zwischen Fraktur und gotischen Schriftarten?',
+                                        a: 'Blackletter oder Gotisch ist die breite historische Familie alter mittelalterlicher Schriften. Fraktur hingegen ist ein hochspezifischer deutscher Stil mit scharfen, gebrochenen Linien.'
                                     },
                                     {
-                                        q: 'Kann ich die Fraktur-Gotische Schrift für professionelle Designprojekte verwenden?',
-                                        a: 'Definitiv. Die Fraktur-Gotische Schrift ist ideal für auffällige Überschriften, künstlerische Designs und Social-Media-Inhalte und verleiht deinen Projekten einen einzigartigen und historischen Charme.'
+                                        q: 'Ist die Nutzung der Fraktur-Schrift kostenlos?',
+                                        a: 'Ja, unser Tool für kostenlose Fraktur-Schriften ist für jeden absolut kostenlos. Sie können unbegrenzt Text generieren und kopieren, ohne jemals auf versteckte Gebühren zu stoßen.'
                                     },
                                     {
-                                        q: 'Gibt es historische Regeln, die ich bei der Verwendung von Frakturschriften beachten sollte?',
-                                        a: 'Ja, einige Frakturvarianten enthalten r rotunda, gestrichene Buchstaben und palatalisierte Konsonanten, mit Regeln für Majuskeln (I, J) und Minuskeln (i, j). Das Verständnis dieser Details kann die historische Genauigkeit deiner Typografie wahren.'
+                                        q: 'Kann ich Fraktur-Schriftarten auf Instagram verwenden?',
+                                        a: 'Ja, Sie können den kopierten Text ganz einfach direkt in Ihre Instagram-Bio einfügen. Die speziellen Fraktur-Unicode-Symbole werden sowohl auf iOS- als auch auf Android-Geräten immer perfekt angezeigt.'
                                     },
-                                ].map((faq, i) => {
-                                    const [isOpen, setIsOpen] = useState(false);
-                                    return (
-                                        <div key={i} className="bg-white dark:bg-slate-900/50 border border-slate-100/80 dark:border-slate-800/50 rounded-2xl overflow-hidden transition-all duration-300 hover:border-emerald-500/20">
+                                    {
+                                        q: 'Was ist die Geschichte der Fraktur-Schrift?',
+                                        a: 'Fraktur entstand im wunderschönen Deutschland des 16. Jahrhunderts für wichtige königliche Druckprojekte. Sie blieb mehrere Jahrhunderte lang die wichtigste deutsche Schriftart, bevor moderne Schriftarten auftauchten.'
+                                    },
+                                ].map((faq, i) => (
+                                    <FAQItem key={i} faq={faq} />
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Closing Paragraph */}
+                        <div className="mt-16 text-center reveal">
+                            <p className="text-[17px] font-medium leading-relaxed text-slate-700 dark:text-slate-300">
+                                Erleben Sie jetzt mit unserer Plattform die unglaubliche Magie der historischen Typografie. Probieren Sie noch heute unseren kostenlosen Generator aus und verwandeln Sie Ihren einfachen Text im Handumdrehen in atemberaubende mittelalterliche Kunst!
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <Toast message={toastMessage} isVisible={showToast} onClose={() => setShowToast(false)} />
+
+            <style jsx global>{`
+                .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+                .reveal-visible { opacity: 1; transform: translateY(0); }
+                @keyframes fraktur-fade-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+                @keyframes float-slow { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(20px, -30px); } }
+            `}</style>
+        </>
+    );
+}
+
+function FAQItem({ faq }: { faq: { q: string, a: string } }) {
+    const [isOpen, setIsOpen] = useState(false);
+    return (
+        <div className="bg-white dark:bg-slate-900/50 border border-slate-100/80 dark:border-slate-800/50 rounded-2xl overflow-hidden transition-all duration-300 hover:border-emerald-500/20">
                                             <button
                                                 onClick={() => setIsOpen(!isOpen)}
                                                 className="w-full flex items-center justify-between px-6 py-5 text-left group"
@@ -664,25 +785,6 @@ export default function FrakturFontClient() {
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-
-
-                    </div>
-                </div>
-            </section>
-
-            <Toast message={toastMessage} isVisible={showToast} onClose={() => setShowToast(false)} />
-
-            <style jsx global>{`
-                .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
-                .reveal-visible { opacity: 1; transform: translateY(0); }
-                @keyframes fraktur-fade-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-                @keyframes float-slow { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(20px, -30px); } }
-            `}</style>
-        </>
+        </div>
     );
 }

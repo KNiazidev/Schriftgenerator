@@ -15,8 +15,7 @@ const createMapper = (charMap: Record<string, string>) => {
     if (!fontCache[cacheKey]) fontCache[cacheKey] = {};
     if (fontCache[cacheKey][text]) return fontCache[cacheKey][text];
 
-    const result = text
-      .split('')
+    const result = Array.from(text)
       .map((char) => charMap[char] || char)
       .join('');
 
@@ -620,15 +619,15 @@ const fontMaps: Record<string, Record<string, string>> = {
 
 // Special handling for underline, strikethrough, overline (using combining characters)
 const underlineText = (text: string): string => {
-  return text.split('').map(char => char + '\u0332').join('');
+  return Array.from(text).map(char => char + '\u0332').join('');
 };
 
 const strikethroughText = (text: string): string => {
-  return text.split('').map(char => char + '\u0336').join('');
+  return Array.from(text).map(char => char + '\u0336').join('');
 };
 
 const overlineText = (text: string): string => {
-  return text.split('').map(char => char + '\u0305').join('');
+  return Array.from(text).map(char => char + '\u0305').join('');
 };
 
 // Create font style generators
@@ -644,14 +643,14 @@ fontStyles.strikethrough = strikethroughText;
 fontStyles.overline = overlineText;
 
 // Combining character styles
-fontStyles.wavy = (text: string): string => text.split('').map(char => char + '\u0489').join('');
-fontStyles.stars = (text: string): string => text.split('').map(char => char + '\u20DD').join('');
-fontStyles.slash = (text: string): string => text.split('').map(char => char + '\u0338').join('');
-fontStyles.hearts = (text: string): string => text.split('').map(char => char + '♡').join('');
+fontStyles.wavy = (text: string): string => Array.from(text).map(char => char + '\u0489').join('');
+fontStyles.stars = (text: string): string => Array.from(text).map(char => char + '\u20DD').join('');
+fontStyles.slash = (text: string): string => Array.from(text).map(char => char + '\u0338').join('');
+fontStyles.hearts = (text: string): string => Array.from(text).map(char => char + '♡').join('');
 
 // Upside down needs reverse
 const originalUpsideDown = fontStyles['upside-down'];
-fontStyles['upside-down'] = (text: string) => originalUpsideDown(text).split('').reverse().join('');
+fontStyles['upside-down'] = (text: string) => Array.from(originalUpsideDown(text)).reverse().join('');
 
 // Add special emoji decorators (surrounding text with emojis)
 fontStyles['stars-border'] = (text: string) => `⭐ ${text} ⭐`;
@@ -684,7 +683,7 @@ fontStyles['fancy-border-10'] = (text: string) => `꧁ ${text} ꧂`;
 // === NEW: Lustige & Besondere, Wissenschaft, Historisch, Business, Feiern, etc. ===
 
 // Spiegelschrift (Mirror) – reverse character order
-fontStyles['mirror'] = (text: string) => text.split('').reverse().join('');
+fontStyles['mirror'] = (text: string) => Array.from(text).reverse().join('');
 
 // Zalgo / Glitchy – combining diacritical marks (U+0300–U+036F)
 const zalgoUp = [0x0300, 0x0301, 0x0302, 0x0303, 0x0304, 0x0306, 0x0307, 0x0308, 0x030A, 0x030B, 0x030C, 0x0310, 0x0311, 0x0313, 0x0314, 0x031B, 0x0323, 0x0324, 0x0325, 0x0326, 0x0327, 0x0328, 0x032D, 0x032E, 0x0330, 0x0331, 0x0332, 0x0333, 0x0334, 0x0335, 0x0336, 0x0337, 0x0338, 0x0339, 0x033A, 0x033B, 0x033C, 0x033D, 0x0342, 0x0343, 0x0344, 0x0346, 0x034A, 0x034B, 0x034C, 0x0350, 0x0352, 0x0357, 0x0358, 0x0360, 0x0361];
@@ -692,25 +691,25 @@ const zalgoDown = [0x0316, 0x0317, 0x0318, 0x0319, 0x031C, 0x031D, 0x031E, 0x031
 function zalgoChar(c: string, i: number): string {
   if (c === ' ' || c.length === 0) return c;
   let out = c;
-  const seed = (c.charCodeAt(0) + i * 31) % 1000;
+  const seed = (c.codePointAt(0)! + i * 31) % 1000;
   const nUp = 1 + (seed % 2);
   const nDown = 1 + ((seed * 7) % 2);
   for (let j = 0; j < nUp; j++) out += String.fromCodePoint(zalgoUp[(seed + j * 17) % zalgoUp.length]);
   for (let j = 0; j < nDown; j++) out += String.fromCodePoint(zalgoDown[(seed + j * 13) % zalgoDown.length]);
   return out;
 }
-fontStyles['zalgo'] = (text: string) => text.split('').map((c, i) => zalgoChar(c, i)).join('');
+fontStyles['zalgo'] = (text: string) => Array.from(text).map((c, i) => zalgoChar(c, i)).join('');
 
 // Regenbogen (Rainbow) – each letter with color emoji
 const rainbowEmoji = ['🔴', '🟠', '🟡', '🟢', '🔵', '🟣'];
 fontStyles['regenbogen'] = (text: string) =>
-  text.split('').map((c, i) => (c === ' ' ? ' ' : rainbowEmoji[i % rainbowEmoji.length] + c)).join('');
+  Array.from(text).map((c, i) => (c === ' ' ? ' ' : rainbowEmoji[i % rainbowEmoji.length] + c)).join('');
 
 // Negativ (Negative/Inverse) – 🅰🅱🅲 style (U+1F170–U+1F189)
 const negativMap: Record<string, string> = {};
-'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach((c, i) => { negativMap[c] = String.fromCodePoint(0x1F170 + i); negativMap[c.toLowerCase()] = String.fromCodePoint(0x1F170 + i); });
+Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ').forEach((c, i) => { negativMap[c] = String.fromCodePoint(0x1F170 + i); negativMap[c.toLowerCase()] = String.fromCodePoint(0x1F170 + i); });
 negativMap['ä'] = negativMap['a']; negativMap['ö'] = negativMap['o']; negativMap['ü'] = negativMap['u']; negativMap['Ä'] = negativMap['A']; negativMap['Ö'] = negativMap['O']; negativMap['Ü'] = negativMap['U']; negativMap['ß'] = String.fromCodePoint(0x1F18A); // 🆊
-fontStyles['negativ'] = (text: string) => text.split('').map(c => negativMap[c] || c).join('');
+fontStyles['negativ'] = (text: string) => Array.from(text).map(c => negativMap[c] || c).join('');
 
 // Hochgestellt (Superscript)
 const superscriptMap: Record<string, string> = {
@@ -719,7 +718,7 @@ const superscriptMap: Record<string, string> = {
   '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
   'ä': 'ᵃ', 'ö': 'ᵒ', 'ü': 'ᵘ', 'Ä': 'ᴬ', 'Ö': 'ᴼ', 'Ü': 'ᵁ', 'ß': 'ˢ'
 };
-fontStyles['superscript'] = (text: string) => text.split('').map(c => superscriptMap[c] || c).join('');
+fontStyles['superscript'] = (text: string) => Array.from(text).map(c => superscriptMap[c] || c).join('');
 
 // Tiefgestellt (Subscript) – limited Unicode subscript
 const subscriptMap: Record<string, string> = {
@@ -728,7 +727,7 @@ const subscriptMap: Record<string, string> = {
   '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉',
   'ä': 'ₐ', 'ö': 'ₒ', 'ü': 'ᵤ', 'Ä': 'ₐ', 'Ö': 'ₒ', 'Ü': 'ᵤ', 'ß': 'ₛ'
 };
-fontStyles['subscript'] = (text: string) => text.split('').map(c => subscriptMap[c] ?? c).join('');
+fontStyles['subscript'] = (text: string) => Array.from(text).map(c => subscriptMap[c] ?? c).join('');
 
 // Wingdings-style (Unicode symbols approximation)
 const wingdingsMap: Record<string, string> = {
@@ -736,11 +735,11 @@ const wingdingsMap: Record<string, string> = {
   'A': '✂', 'B': '✈', 'C': '☎', 'D': '✎', 'E': '✏', 'F': '✑', 'G': '✒', 'H': '✓', 'I': '✔', 'J': '✕', 'K': '✖', 'L': '✗', 'M': '✘', 'N': '✙', 'O': '✚', 'P': '✛', 'Q': '✜', 'R': '✝', 'S': '✞', 'T': '✟', 'U': '✠', 'V': '✡', 'W': '☸', 'X': '☹', 'Y': '☺', 'Z': '✌',
   ' ': ' ', 'ä': '✂', 'ö': '✚', 'ü': '✠', 'Ä': '✂', 'Ö': '✚', 'Ü': '✠', 'ß': '✞'
 };
-fontStyles['wingdings'] = (text: string) => text.split('').map(c => wingdingsMap[c] || c).join('');
+fontStyles['wingdings'] = (text: string) => Array.from(text).map(c => wingdingsMap[c] || c).join('');
 
 // Vaporwave – fullwidth with space between
 const fullwidthMap = fontMaps.fullwidth;
-fontStyles['vaporwave'] = (text: string) => text.split('').map(c => fullwidthMap[c] || c).join(' ');
+fontStyles['vaporwave'] = (text: string) => Array.from(text).map(c => fullwidthMap[c] || c).join(' ');
 
 // Katakana halfwidth style (Latin to halfwidth katakana aesthetic)
 const katakanaHalfMap: Record<string, string> = {
@@ -748,7 +747,7 @@ const katakanaHalfMap: Record<string, string> = {
   'A': 'ｱ', 'B': 'ﾋ', 'C': 'Ｃ', 'D': 'ﾃ', 'E': 'ｴ', 'F': 'ﾌ', 'G': 'ｷ', 'H': 'ﾊ', 'I': 'ｲ', 'J': 'ｼﾞ', 'K': 'ｶ', 'L': 'ﾙ', 'M': 'ﾑ', 'N': 'ﾝ', 'O': 'ｵ', 'P': 'ﾌﾟ', 'Q': 'ｸ', 'R': 'ﾚ', 'S': 'ｽ', 'T': 'ﾄ', 'U': 'ｳ', 'V': 'ｳ', 'W': 'ﾜ', 'X': 'ｸｽ', 'Y': 'ﾕ', 'Z': 'ｽﾞ',
   ' ': ' ', 'ä': 'ｱ', 'ö': 'ｵ', 'ü': 'ｳ', 'Ä': 'ｱ', 'Ö': 'ｵ', 'Ü': 'ｳ', 'ß': 'ｽ'
 };
-fontStyles['katakana'] = (text: string) => text.split('').map(c => katakanaHalfMap[c] || c).join('');
+fontStyles['katakana'] = (text: string) => Array.from(text).map(c => katakanaHalfMap[c] || c).join('');
 
 // Old English / Celtic (mathematical fraktur – same as gothic for display)
 fontStyles['old-english'] = fontStyles['gothic'];
@@ -771,7 +770,7 @@ fontStyles['sonne'] = (text: string) => `☀️ ${text} ☀️`;
 
 // Regional Flags (A–Z to 🇦–🇿)
 fontStyles['regional-flags'] = (text: string) =>
-  text.split('').map(c => {
+  Array.from(text).map(c => {
     const u = c.toUpperCase();
     if (u >= 'A' && u <= 'Z') return String.fromCodePoint(0x1F1E6 + (u.charCodeAt(0) - 65));
     if (c === ' ') return ' ';
@@ -781,7 +780,7 @@ fontStyles['regional-flags'] = (text: string) =>
 // Emoji Mix – alternate letters with emojis
 const mixEmojis = ['✨', '🌙', '⭐', '💫', '🌟'];
 fontStyles['emoji-mix'] = (text: string) =>
-  text.split('').map((c, i) => (c === ' ' ? ' ' : c + mixEmojis[i % mixEmojis.length])).join('');
+  Array.from(text).map((c, i) => (c === ' ' ? ' ' : c + mixEmojis[i % mixEmojis.length])).join('');
 
 // Font categories for different sections - Expanded with more fonts
 export const fontCategories = {

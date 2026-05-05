@@ -17,9 +17,9 @@ interface WhatsAppFontStyle {
 const EXAMPLE_TEXT = 'Dein Text';
 
 // ─── Helper generators not in shared lib ─────────────────────────
-const aestheticText = (text: string): string => text.split('').join(' ');
+const aestheticText = (text: string): string => Array.from(text).join(' ');
 const doubleUnderlineText = (text: string): string =>
-    text.split('').map(char => char + '\u0333').join('');
+    Array.from(text).map(char => char + '\u0333').join('');
 
 // ─── Font styles array (35 styles) ──────────────────────────────
 const whatsappFontStyles: WhatsAppFontStyle[] = [
@@ -75,14 +75,14 @@ const whatsappFontStyles: WhatsAppFontStyle[] = [
     // ━━━ NEUE Premium Stile ━━━
     { id: 'wa-heart-2', name: 'Herz-Text v2', generator: (t) => `♥ ${t} ♥` },
     { id: 'wa-star-2', name: 'Stern-Text v2', generator: (t) => `★ ${t} ★` },
-    { id: 'wa-glitch-2', name: 'Distortion Style', generator: (t) => t.split('').map(c => c + '\u0334').join('') },
-    { id: 'wa-box-text', name: 'Boxed Text', generator: (t) => t.split('').map(c => `[${c}]`).join('') },
+    { id: 'wa-glitch-2', name: 'Distortion Style', generator: (t) => Array.from(t).map(c => c + '\u0334').join('') },
+    { id: 'wa-box-text', name: 'Boxed Text', generator: (t) => Array.from(t).map(c => `[${c}]`).join('') },
     { id: 'wa-arrow-text', name: 'Pfeil Dekoration', generator: (t) => `➨ ${t} ➨` },
     { id: 'wa-crown-text', name: 'Krone Dekoration', generator: (t) => `♔ ${t} ♔` },
     { id: 'wa-sparkles', name: 'Funkeln Stil', generator: (t) => ` ✨ ${t} ✨ ` },
     { id: 'wa-bold-fraktur', name: 'Fett Fraktur', generator: fontStyles['fraktur-bold'], specialCharsNote: true },
     { id: 'wa-small-caps', name: 'Small Caps', generator: fontStyles['small-caps'], specialCharsNote: true },
-    { id: 'wa-circles-filled', name: 'Gefüllte Kreise', generator: (t) => t.split('').map(c => `●${c}●`).join(' ') },
+    { id: 'wa-circles-filled', name: 'Gefüllte Kreise', generator: (t) => Array.from(t).map(c => `●${c}●`).join(' ') },
 ];
 
 // ─── Component ──────────────────────────────────────────────────
