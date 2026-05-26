@@ -10,12 +10,14 @@
     "deploy": "next build && xcopy out\\* . /E /Y && git add . && git commit -m \"Auto Deploy\" && git push"
   },
   "dependencies": {
+    "figlet": "^1.11.0",
     "next": "^14.2.0",
     "react": "^18.3.0",
     "react-dom": "^18.3.0"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.19",
+    "@types/figlet": "^1.7.0",
     "@types/node": "^20.19.41",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",

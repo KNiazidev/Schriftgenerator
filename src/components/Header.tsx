@@ -80,6 +80,10 @@ export default function Header() {
                   Blog
                   <span className="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all duration-300 group-hover/link:w-full" />
                 </Link>
+                <Link href="/kontakt" className="hover:text-emerald-500 transition-colors duration-300 relative group/link py-1">
+                  Kontakt
+                  <span className="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all duration-300 group-hover/link:w-full" />
+                </Link>
 
               </div>
 
@@ -205,6 +209,17 @@ export default function Header() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
                   </svg>
                   <span>Blog</span>
+                </Link>
+
+                <Link
+                  href="/kontakt"
+                  className="group flex items-center gap-3 px-4 py-3 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50/80 dark:hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-xl transition-all [-webkit-tap-highlight-color:transparent]"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  <svg className="w-4 h-4 text-slate-400 group-hover:text-emerald-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <span>Kontakt</span>
                 </Link>
 
                 <div className="h-px bg-slate-100 dark:bg-slate-800 my-2 mx-4" />

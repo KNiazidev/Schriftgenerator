@@ -45,6 +45,14 @@ const toolsList = [
     icon: '𝑖',
     color: 'from-emerald-400 to-teal-500',
     shadow: 'shadow-emerald-500/20'
+  },
+  {
+    title: 'ASCII Art Generator',
+    description: 'Verwandle Bilder und Text in beeindruckende ASCII-Kunst für Discord, GitHub und Social Media.',
+    href: '/tools/ascii-art-generator',
+    icon: '░',
+    color: 'from-cyan-400 to-emerald-500',
+    shadow: 'shadow-cyan-500/20'
   }
 ];
 
