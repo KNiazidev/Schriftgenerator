@@ -1,6 +1,15 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+    title: 'Impressum | SchriftenPro',
+    description:
+        'Impressum und Anbieterkennzeichnung von SchriftenPro.de – Kontakt, verantwortliche Stelle und rechtliche Hinweise gemaess deutschem Recht.',
+    path: '/impressum',
+});
 
 export default function Impressum() {
     return (

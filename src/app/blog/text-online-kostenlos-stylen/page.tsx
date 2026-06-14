@@ -3,21 +3,15 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-    title: '5 Wege, Text online kostenlos zu stylen – Welcher ist der beste?',
-    description: 'Willst du deinen Text online kostenlos stylen? Hier sind 5 echte Methoden – mit Vor- und Nachteilen und einem klaren Gewinner. Keine App, kein Download.',
-    keywords: [
-        'text online stylen',
-        'schriftarten generator',
-        'unicode text',
-        'zalgo text generator',
-        'vaporwave text',
-        'text dekorieren'
-    ],
-    alternates: {
-        canonical: '/blog/text-online-kostenlos-stylen',
-    },
-};
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+    title: 'Text online kostenlos stylen – 5 Wege',
+    description:
+        'Text online kostenlos stylen: 5 Methoden mit Vor- und Nachteilen. Keine App, kein Download – inklusive klarer Empfehlung.',
+    path: '/blog/text-online-kostenlos-stylen',
+    keywords: ['text online stylen', 'schriftarten generator', 'unicode text'],
+});
 
 export default function BlogArticlePage() {
     return (

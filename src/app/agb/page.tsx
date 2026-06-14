@@ -3,10 +3,14 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Metadata } from 'next';
 
-export const metadata: Metadata = {
-    title: 'AGB | Allgemeine Geschäftsbedingungen – Schriftgenerator',
-    description: 'Nutzungsbedingungen und AGB für die Verwendung von Schriftgenerator.',
-};
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+    title: 'AGB | SchriftenPro',
+    description:
+        'Allgemeine Geschaeftsbedingungen und Nutzungsbedingungen fuer SchriftenPro.de – kostenloser Online-Schriftgenerator.',
+    path: '/agb',
+});
 
 export default function AGB() {
     return (

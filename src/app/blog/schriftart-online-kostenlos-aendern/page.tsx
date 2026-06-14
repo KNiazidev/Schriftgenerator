@@ -3,21 +3,15 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-    title: 'Schriftart online kostenlos ändern – Ohne App & Download | schriftenpro.de',
-    description: 'Willst du deine Schriftart online kostenlos ändern? Keine App. Kein Download. Öffne einfach deinen Browser, gib deinen Text ein, wähle einen Stil und kopiere ihn.',
-    keywords: [
-        'schriftart online ändern',
-        'schriftart generator kostenlos',
-        'online text stiler',
-        'schriften kopieren und einfügen',
-        'unicode schriftarten',
-        'text schriftgenerator'
-    ],
-    alternates: {
-        canonical: '/blog/schriftart-online-kostenlos-aendern',
-    },
-};
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+    title: 'Schriftart online kostenlos aendern',
+    description:
+        'Schriftart online kostenlos aendern – ohne App und Download. Text eingeben, Stil waehlen, kopieren und in Social Media einfuegen.',
+    path: '/blog/schriftart-online-kostenlos-aendern',
+    keywords: ['schriftart online aendern', 'schriftart generator kostenlos', 'unicode schriftarten'],
+});
 
 const blogFaqSchema = {
     '@context': 'https://schema.org',

@@ -3,30 +3,15 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SchreibschriftGeneratorClient from '@/components/SchreibschriftGeneratorClient';
 import SchreibschriftContent from '@/components/SchreibschriftContent';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Schreibschrift Generator – Kostenlos Kursivtext erstellen & kopieren',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Schreibschrift Generator – Kursivtext kopieren',
   description:
-    'Erstelle stilvollen Schreibschrift-Text kostenlos online. Nutze unseren Schreibschrift Generator für Instagram, TikTok, WhatsApp & Gaming. Einfach kopieren und einfügen – kein Download nötig.',
-  keywords: [
-    'Schreibschrift Generator',
-    'Schreibschrift online',
-    'Unicode Schreibschrift',
-    'kursiv text generator',
-    'Instagram schrift',
-    'Schriftgenerator',
-  ],
-  alternates: {
-    canonical: '/schreibschrift-generator',
-  },
-  openGraph: {
-    title: 'Schreibschrift Generator – Kostenlos Kursivtext erstellen & kopieren',
-    description:
-      'Erstelle stilvollen Schreibschrift-Text kostenlos online. Nutze unseren Schreibschrift Generator für Instagram, TikTok, WhatsApp & Gaming. Einfach kopieren und einfügen – kein Download nötig.',
-    type: 'website',
-    locale: 'de_DE',
-  },
-};
+    'Schreibschrift online erstellen fuer Instagram, TikTok und WhatsApp. Kostenlos, ohne Download – Text eingeben, Stil waehlen, kopieren.',
+  path: '/schreibschrift-generator',
+  keywords: ['Schreibschrift Generator', 'Schreibschrift online', 'Unicode Schreibschrift'],
+});
 
 
 const faqSchema = {
@@ -86,27 +71,6 @@ export default function SchreibschriftGeneratorPage() {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'WebApplication',
-              name: 'Schreibschrift Generator',
-              description:
-                'Online Tool zum Umwandeln von Text in elegante Schreibschrift für Social Media',
-              applicationCategory: 'UtilitiesApplication',
-              operatingSystem: 'All',
-              offers: {
-                '@type': 'Offer',
-                price: '0',
-                priceCurrency: 'EUR',
-              },
-              inLanguage: 'de',
-              url: 'https://schriftenpro.de/schreibschrift-generator',
-            }),
-          }}
         />
       </main>
       <Footer />

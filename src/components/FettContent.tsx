@@ -188,7 +188,7 @@ const FettContent: React.FC = () => {
       <div className="fett-content-wrapper">
         <div className="container">
 
-          <h1>Fett Schreiben Generator – Bold Text Copy & Paste (Instagram & WhatsApp)</h1>
+          <h1>Fett Schreiben Generator – Bold Text kopieren</h1>
 
           <p>
             Die meisten Apps wie Instagram oder WhatsApp erlauben es nicht, Text einfach fett zu machen. Deine Nachrichten wirken oft langweilig und dein Profil fällt nicht auf. Ich hatte genau das gleiche Problem, als ich wichtige Wörter in meinen Beiträgen hervorheben wollte, aber nichts hat nativ funktioniert.

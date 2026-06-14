@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer className="bg-slate-900 dark:bg-slate-950 text-white pt-16 pb-8 border-t border-slate-800">
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center gap-2 mb-6 transition-transform hover:scale-105 duration-300 origin-left">
               <div className="flex items-baseline gap-0.5">
@@ -30,9 +30,24 @@ export default function Footer() {
             <ul className="space-y-3 text-slate-400 text-sm">
               <li><Link href="/" className="hover:text-emerald-400 transition-colors">Startseite</Link></li>
               <li><Link href="/instagram-schrift" className="hover:text-emerald-400 transition-colors">Instagram Schrift</Link></li>
+              <li><Link href="/tiktok-schriftarten" className="hover:text-emerald-400 transition-colors">TikTok Schrift</Link></li>
+              <li><Link href="/whatsapp-schrift" className="hover:text-emerald-400 transition-colors">WhatsApp Schrift</Link></li>
+              <li><Link href="/fraktur-font" className="hover:text-emerald-400 transition-colors">Fraktur Font</Link></li>
+              <li><Link href="/tools" className="hover:text-emerald-400 transition-colors">Tools</Link></li>
               <li><Link href="/blog" className="hover:text-emerald-400 transition-colors">Blog</Link></li>
               <li><Link href="/ueber-uns" className="hover:text-emerald-400 transition-colors">Über uns</Link></li>
               <li><Link href="/kontakt" className="hover:text-emerald-400 transition-colors">Kontakt</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-white font-bold mb-6">Schrift-Tools</h4>
+            <ul className="space-y-3 text-slate-400 text-sm">
+              <li><Link href="/schreibschrift-generator" className="hover:text-emerald-400 transition-colors">Schreibschrift</Link></li>
+              <li><Link href="/fett-schreiben-generator" className="hover:text-emerald-400 transition-colors">Fette Schrift</Link></li>
+              <li><Link href="/kursiv-schrift-generator" className="hover:text-emerald-400 transition-colors">Kursive Schrift</Link></li>
+              <li><Link href="/tools/ascii-art-generator" className="hover:text-emerald-400 transition-colors">ASCII Art Generator</Link></li>
+              <li><Link href="/tools/glitch-text-generator" className="hover:text-emerald-400 transition-colors">Glitch Text Generator</Link></li>
+              <li><Link href="/tools/graffiti-schrift-generator" className="hover:text-emerald-400 transition-colors">Graffiti Schrift Generator</Link></li>
             </ul>
           </div>
           <div>

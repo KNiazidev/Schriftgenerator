@@ -1,19 +1,14 @@
 import type { Metadata } from 'next';
 import AsciiGeneratorClient from '@/components/AsciiGeneratorClient';
 
-export const metadata: Metadata = {
-  title: 'ASCII Art Generator - Text & Bilder in ASCII umwandeln | SchriftenPro',
-  description: 'Erstelle beeindruckende ASCII Art aus Text und Bildern. Moderner ASCII Generator mit Live-Vorschau, vielen Styles (Cyberpunk, Matrix, Retro) und Copy-Funktion für Discord, GitHub & mehr.',
-  alternates: {
-    canonical: 'https://schriftenpro.de/tools/ascii-art-generator',
-  },
-  openGraph: {
-    title: 'ASCII Art Generator - Text & Bilder in ASCII umwandeln',
-    description: 'Erstelle beeindruckende ASCII Art aus Text und Bildern mit unserem kostenlosen, modernen Generator.',
-    url: 'https://schriftenpro.de/tools/ascii-art-generator',
-    type: 'website',
-  },
-};
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'ASCII Art Generator – Text in ASCII',
+  description:
+    'ASCII Art aus Text und Bildern erstellen. Live-Vorschau, Styles wie Matrix und Retro, Copy fuer Discord und GitHub – kostenlos.',
+  path: '/tools/ascii-art-generator',
+});
 
 export default function AsciiArtGeneratorPage() {
   return <AsciiGeneratorClient />;

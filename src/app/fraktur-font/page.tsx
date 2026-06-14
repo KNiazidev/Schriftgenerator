@@ -2,34 +2,15 @@ import type { Metadata } from 'next';
 import FrakturFontClient from '@/components/FrakturFontClient';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-    title: 'Kostenloser Fraktur Font Generator — Gotische Schrift Kopieren & Einfügen',
-    description: 'Verwenden Sie unseren kostenlosen Fraktur Font Generator, um normalen Text in wunderschöne gotische Buchstaben zu verwandeln. Kopieren und fügen Sie Fraktur-Text für Instagram, Discord oder Gaming ein.',
-    keywords: [
-        'fraktur font generator',
-        'fraktur text generator',
-        'gotische schrift generator',
-        'blackletter font online',
-        'fraktur kopieren einfügen',
-        'altdeutsche schrift generator',
-        'fraktur unicode',
-        'fraktur schrift für Instagram',
-        'fraktur schrift für Discord',
-        'fraktur font kostenlos',
-        'gotischer text kopieren einfügen',
-        'blackletter text generator',
-    ],
-    openGraph: {
-        title: 'Kostenloser Fraktur Font Generator — Gotische Schrift Kopieren & Einfügen',
-        description: 'Verwenden Sie unseren kostenlosen Fraktur Font Generator, um normalen Text in wunderschöne gotische Buchstaben zu verwandeln. Kopieren und fügen Sie Fraktur-Text für Instagram, Discord oder Gaming ein.',
-        type: 'website',
-        locale: 'de_DE',
-    },
-    alternates: {
-        canonical: '/fraktur-font',
-    },
-};
+export const metadata: Metadata = buildPageMetadata({
+    title: 'Fraktur Font Generator – Gotische Schrift',
+    description:
+        'Fraktur- und gotische Schrift online erstellen. Text umwandeln, kopieren und fuer Instagram, Discord oder Gaming einfuegen – kostenlos.',
+    path: '/fraktur-font',
+    keywords: ['fraktur font generator', 'gotische schrift generator', 'fraktur kopieren'],
+});
 
 const frakturFaqSchema = {
     '@context': 'https://schema.org',
@@ -101,26 +82,6 @@ export default function FrakturFontPage() {
             <main className="min-h-screen bg-transparent pt-20 md:pt-24">
                 <FrakturFontClient />
 
-                {/* Structured Data for SEO */}
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            '@context': 'https://schema.org',
-                            '@type': 'WebApplication',
-                            name: 'Fraktur Font Generator',
-                            description: 'Verwenden Sie unseren kostenlosen Fraktur Font Generator, um normalen Text in wunderschöne gotische Buchstaben zu verwandeln. Kopieren und fügen Sie Fraktur-Text für Instagram, Discord oder Gaming ein.',
-                            applicationCategory: 'UtilitiesApplication',
-                            operatingSystem: 'All',
-                            offers: {
-                                '@type': 'Offer',
-                                price: '0',
-                                priceCurrency: 'EUR',
-                            },
-                            inLanguage: 'de',
-                        }),
-                    }}
-                />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(frakturFaqSchema) }}

@@ -3,10 +3,14 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-    title: 'Blog | Schriftgenerator - Tipps & Anleitungen',
-    description: 'Entdecke hilfreiche Artikel und Tutorials rund um das Thema Schriftarten, Social Media Branding und Online-Textgestaltung.',
-};
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+    title: 'Blog | SchriftenPro – Tipps & Anleitungen',
+    description:
+        'Artikel und Tutorials zu Schriftarten, Social-Media-Branding und Online-Textgestaltung. Praxis-Tipps fuer Instagram, TikTok und WhatsApp.',
+    path: '/blog',
+});
 
 const blogPosts = [
     {

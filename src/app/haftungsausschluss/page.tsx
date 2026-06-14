@@ -3,10 +3,14 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Metadata } from 'next';
 
-export const metadata: Metadata = {
-    title: 'Haftungsausschluss | SchriftenPro – Rechtliche Hinweise',
-    description: 'Wichtige rechtliche Hinweise zur Nutzung von SchriftenPro.de und der Haftung für generierte Inhalte.',
-};
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+    title: 'Haftungsausschluss | SchriftenPro',
+    description:
+        'Rechtliche Hinweise und Haftungsausschluss zur Nutzung von SchriftenPro.de sowie zu generierten Texten und Inhalten.',
+    path: '/haftungsausschluss',
+});
 
 export default function Haftungsausschluss() {
     return (

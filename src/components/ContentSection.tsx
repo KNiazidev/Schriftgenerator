@@ -487,37 +487,6 @@ export default function ContentSection() {
         ]
       })}} />
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "SchriftenPro – Schrift Generator",
-        "url": "https://schriftenpro.de/",
-        "description": "Kostenloser Schrift Generator mit 200+ Unicode-Schriftarten für Instagram, TikTok und WhatsApp.",
-        "inLanguage": "de",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://schriftenpro.de/?s={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      })}} />
-
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "SchriftenPro Schrift Generator",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "EUR"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "1240"
-        }
-      })}} />
 
       <article className="article-wrapper" itemScope itemType="https://schema.org/Article">
 
@@ -539,10 +508,10 @@ export default function ContentSection() {
             <span>✦</span>
             Schrift Generator
           </div>
-          <h1 itemProp="headline">
+          <h2 itemProp="headline">
             Schrift Generator –<br />
             <em>200+ Schriftarten</em> kostenlos kopieren
-          </h1>
+          </h2>
           <p className="hero-intro">
             Du möchtest deinen Text in eine coole Schriftart umwandeln?
             Unser <strong>Schrift Generator</strong> macht das in Sekunden.
@@ -641,7 +610,7 @@ export default function ContentSection() {
 
           <figure className="my-10 md:my-14 mx-auto w-full max-w-md rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-800 bg-white">
             <img 
-              src="/images/schrift-generator-desktop-laptop-mann.webp" 
+              src="/images/growth-visual.svg" 
               alt="Mann vergleicht verschiedene Schriftarten im Schrift Generator auf dem Desktop-Computer" 
               className="w-full h-auto object-cover"
               loading="lazy"

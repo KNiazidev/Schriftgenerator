@@ -20,9 +20,9 @@ const SchreibschriftContent: React.FC = () => {
         
         {/* Main H1 */}
         <div className="mb-12 md:mb-20">
-          <h1 className="text-3xl md:text-5xl font-black text-slate-900 dark:text-white mb-6 md:mb-10 tracking-tight leading-tight">
+          <h2 className="text-3xl md:text-5xl font-black text-slate-900 dark:text-white mb-6 md:mb-10 tracking-tight leading-tight">
             Schreibschrift Generator – Stilvollen Kursivtext online erstellen
-          </h1>
+          </h2>
 
           <div className="glass-premium rounded-[2.5rem] p-6 md:p-12 mb-8 border border-slate-200/50 dark:border-slate-800/50 shadow-xl shadow-slate-200/20 dark:shadow-none bg-white/60 dark:bg-slate-900/40 relative overflow-hidden backdrop-blur-md">
             <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />

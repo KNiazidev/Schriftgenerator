@@ -1,5 +1,14 @@
+import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+    title: 'Logo-Vorschau | SchriftenPro',
+    description: 'Interne Vorschau der SchriftenPro-Logo-Varianten. Diese Seite ist nicht fuer die oeffentliche Suche bestimmt.',
+    path: '/logo-preview',
+    noIndex: true,
+});
 
 const LogoVariation = ({ title, fontVar, color }: { title: string, fontVar: string, color: string }) => (
     <div className="bg-white dark:bg-gray-900 rounded-2xl p-8 border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col items-center gap-4">

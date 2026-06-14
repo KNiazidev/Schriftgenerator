@@ -55,9 +55,9 @@ export default function Home() {
           <div className="absolute bottom-0 left-0 w-72 h-72 bg-teal-200/20 dark:bg-teal-900/10 rounded-full blur-3xl -z-10" />
 
           <div className="container mx-auto px-4 md:px-5 text-center">
-            <div className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-3 leading-tight">
-              Schriftgenerator – <span className="text-emerald-600 dark:text-emerald-400">Texte online umwandeln</span> sofort
-            </div>
+            <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-3 leading-tight">
+              Schriftgenerator – <span className="text-emerald-600 dark:text-emerald-400">Texte online umwandeln</span>
+            </h1>
             <p className="text-slate-600 dark:text-slate-400 max-w-lg mx-auto mb-6 text-sm md:text-base animate-fade-in">
               Erstelle sofort stilvolle, ausgefallene und coole Schriftarten mit über 200 Unicode-Schriften
             </p>

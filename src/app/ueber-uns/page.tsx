@@ -3,10 +3,14 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Metadata } from 'next';
 
-export const metadata: Metadata = {
-    title: 'Über uns | Schriftgenerator – Unsere Mission & Expertise',
-    description: 'Erfahren Sie mehr über Schriftgenerator. Wer wir sind, warum wir dieses Tool entwickelt haben und wie wir Ihnen helfen, Ihre Social Media Texte zu verschönern.',
-};
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+    title: 'Ueber uns | SchriftenPro',
+    description:
+        'Mission und Team hinter SchriftenPro: Warum wir den kostenlosen Schriftgenerator entwickelt haben und wie wir Social-Media-Texte verbessern.',
+    path: '/ueber-uns',
+});
 
 export default function UberUns() {
     return (

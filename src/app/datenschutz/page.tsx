@@ -3,10 +3,14 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Metadata } from 'next';
 
-export const metadata: Metadata = {
-    title: 'Datenschutz | Datenschutzerklärung – Schriftgenerator',
-    description: 'Informationen darüber, wie Schriftgenerator mit Ihren Daten umgeht.',
-};
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+    title: 'Datenschutz | SchriftenPro',
+    description:
+        'Datenschutzerklaerung von SchriftenPro.de: Informationen zur Verarbeitung personenbezogener Daten und Ihren Rechten.',
+    path: '/datenschutz',
+});
 
 export default function Datenschutz() {
     return (

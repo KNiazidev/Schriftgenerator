@@ -2,24 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Alle Schrift Generator Tools – Übersicht',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Schrift Generator Tools – Uebersicht',
   description:
-    'Entdecke alle unsere kostenlosen Text-Tools: Fett Schreiben, Kursiv Schrift, Instagram-Fonts und viele mehr. Stilvoller Text für Social Media in Sekunden.',
-  keywords: [
-    'Schrift Generator Tools',
-    'Schriftarten Generator',
-    'Instagram Schrift',
-    'Fett Schreiben',
-    'Kursiv Schrift',
-    'TikTok Schriftarten',
-    'WhatsApp Schrift',
-  ],
-  alternates: {
-    canonical: '/tools',
-  },
-};
+    'Alle kostenlosen Schrift-Tools: Fett, Kursiv, Schreibschrift, Instagram, TikTok, WhatsApp und ASCII Art. Stylischer Text in Sekunden.',
+  path: '/tools',
+  keywords: ['Schrift Generator Tools', 'Schriftarten Generator', 'Unicode Schrift'],
+});
 
 const toolsList = [
   {
@@ -53,6 +44,22 @@ const toolsList = [
     icon: '░',
     color: 'from-cyan-400 to-emerald-500',
     shadow: 'shadow-cyan-500/20'
+  },
+  {
+    title: 'Glitch Text Generator',
+    description: 'Erstelle Zalgo, Cursed und Glitch Schrift online. Intensität einstellen, sofort kopieren.',
+    href: '/tools/glitch-text-generator',
+    icon: 'G̵',
+    color: 'from-purple-500 to-cyan-500',
+    shadow: 'shadow-purple-500/20'
+  },
+  {
+    title: 'Graffiti Schrift Generator',
+    description: 'Erstelle deinen Namen als Graffiti — als kopierbarer Text oder als downloadbares Bild.',
+    href: '/tools/graffiti-schrift-generator',
+    icon: 'G',
+    color: 'from-orange-400 to-red-500',
+    shadow: 'shadow-orange-500/20'
   }
 ];
 

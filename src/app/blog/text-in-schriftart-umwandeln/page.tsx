@@ -3,21 +3,15 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-    title: 'So wandelst du Text online in coole Schriftarten um – Schritt für Schritt',
-    description: 'Erfahre, wie du normalen Text in stylische Schriftarten für Instagram, TikTok und Discord umwandelst. Nutze unseren kostenlosen Schriftgenerator für coole Textstile.',
-    keywords: [
-        'text in schriftart umwandeln',
-        'stylische Schriftarten',
-        'Schriftgenerator',
-        'Schriften zum Kopieren',
-        'coole Textstile',
-        'Unicode-Schriftarten'
-    ],
-    alternates: {
-        canonical: '/blog/text-in-schriftart-umwandeln',
-    },
-};
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+    title: 'Text in Schriftart umwandeln – Anleitung',
+    description:
+        'Normalen Text in stylische Schriftarten fuer Instagram, TikTok und Discord umwandeln. Schritt-fuer-Schritt mit kostenlosem Schriftgenerator.',
+    path: '/blog/text-in-schriftart-umwandeln',
+    keywords: ['text in schriftart umwandeln', 'Schriftgenerator', 'Unicode-Schriftarten'],
+});
 
 export default function BlogArticlePage() {
     return (

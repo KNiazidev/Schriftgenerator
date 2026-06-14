@@ -3,32 +3,15 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FettSchreibenClient from '@/components/FettSchreibenClient';
 import FettContent from '@/components/FettContent';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Fett Schreiben Generator – Bold Text Copy & Paste für Instagram & WhatsApp',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Fett Schreiben Generator – Bold Text kopieren',
   description:
-    'Erstelle sofort fetten Text mit unserem Fett Schreiben Generator ✓ Copy & Paste für Instagram, WhatsApp & mehr ✓ Kostenlos & mobilfreundlich ✓ Kein Login nötig',
-  keywords: [
-    'Fett Schreiben',
-    'Fett Schreiben Generator',
-    'Text fett machen',
-    'fette Schrift',
-    'Instagram fett schreiben',
-    'Facebook fett schreiben',
-    'WhatsApp fett schreiben',
-    'Schriftgenerator',
-  ],
-  alternates: {
-    canonical: '/fett-schreiben-generator',
-  },
-  openGraph: {
-    title: 'Fett Schreiben Generator – Bold Text Copy & Paste für Instagram & WhatsApp',
-    description:
-      'Erstelle sofort fetten Text mit unserem Fett Schreiben Generator ✓ Copy & Paste für Instagram, WhatsApp & mehr ✓ Kostenlos & mobilfreundlich ✓ Kein Login nötig',
-    type: 'website',
-    locale: 'de_DE',
-  },
-};
+    'Text fett machen fuer Instagram, WhatsApp und TikTok. Unicode-Bold per Copy and Paste – kostenlos, mobil und ohne Login.',
+  path: '/fett-schreiben-generator',
+  keywords: ['Fett Schreiben', 'Fett Schreiben Generator', 'Text fett machen'],
+});
 
 export default function FettSchreibenGeneratorPage() {
   return (
@@ -37,27 +20,6 @@ export default function FettSchreibenGeneratorPage() {
       <main className="min-h-screen bg-transparent pt-20 md:pt-24">
         <FettSchreibenClient />
         <FettContent />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'WebApplication',
-              name: 'Fett Schreiben Generator',
-              description:
-                'Unicode-Text Tool für fette und stylische Schriften mit Copy-Funktion für Social Media',
-              applicationCategory: 'UtilitiesApplication',
-              operatingSystem: 'All',
-              offers: {
-                '@type': 'Offer',
-                price: '0',
-                priceCurrency: 'EUR',
-              },
-              inLanguage: 'de',
-              url: 'https://schriftenpro.de/fett-schreiben-generator',
-            }),
-          }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

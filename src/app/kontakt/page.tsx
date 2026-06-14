@@ -3,10 +3,14 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Metadata } from 'next';
 
-export const metadata: Metadata = {
-    title: 'Kontakt | SchriftenPro – Wir freuen uns auf Ihr Feedback',
-    description: 'Haben Sie Fragen oder Feedback zu SchriftenPro? Kontaktieren Sie uns hier. Wir freuen uns von Ihnen zu hören!',
-};
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+    title: 'Kontakt | SchriftenPro',
+    description:
+        'Fragen oder Feedback zu SchriftenPro? Kontakt per E-Mail an support@schriftenpro.de – wir antworten in der Regel innerhalb von 48 Stunden.',
+    path: '/kontakt',
+});
 
 export default function Kontakt() {
     return (

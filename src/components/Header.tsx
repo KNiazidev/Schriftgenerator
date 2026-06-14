@@ -73,6 +73,15 @@ export default function Header() {
                       <Link href="/kursiv-schrift-generator" className="px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400 hover:text-emerald-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors">
                         Kursive Schrift
                       </Link>
+                      <Link href="/tools/ascii-art-generator" className="px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400 hover:text-emerald-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors">
+                        ASCII Art
+                      </Link>
+                      <Link href="/tools/glitch-text-generator" className="px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400 hover:text-emerald-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors">
+                        Glitch Text
+                      </Link>
+                      <Link href="/tools/graffiti-schrift-generator" className="px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400 hover:text-emerald-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors">
+                        Graffiti Schrift
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -196,6 +205,30 @@ export default function Header() {
                     >
                       <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/50 group-hover:bg-emerald-500 transition-colors" />
                       <span>Kursive Schrift</span>
+                    </Link>
+                    <Link
+                      href="/tools/ascii-art-generator"
+                      className="group flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-emerald-50/50 dark:hover:bg-emerald-500/5 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg transition-all [-webkit-tap-highlight-color:transparent]"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/50 group-hover:bg-emerald-500 transition-colors" />
+                      <span>ASCII Art</span>
+                    </Link>
+                    <Link
+                      href="/tools/glitch-text-generator"
+                      className="group flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-emerald-50/50 dark:hover:bg-emerald-500/5 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg transition-all [-webkit-tap-highlight-color:transparent]"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/50 group-hover:bg-emerald-500 transition-colors" />
+                      <span>Glitch Text</span>
+                    </Link>
+                    <Link
+                      href="/tools/graffiti-schrift-generator"
+                      className="group flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-emerald-50/50 dark:hover:bg-emerald-500/5 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg transition-all [-webkit-tap-highlight-color:transparent]"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/50 group-hover:bg-emerald-500 transition-colors" />
+                      <span>Graffiti Schrift</span>
                     </Link>
                   </div>
                 </div>
