@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /logo-preview/
+
+Sitemap: https://schriftenpro.de/sitemap.xml
